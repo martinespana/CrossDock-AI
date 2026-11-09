@@ -1,16 +1,13 @@
 import { Arrow, Icon, Mark } from '@/components/icons';
-import type { Locale } from '@/lib/i18n';
-import { ProtoFooter, ProtoHeader, ReviewBar } from './proto-chrome';
+import { demoPath, type Locale } from '@/lib/i18n';
+import { ProtoFooter, ProtoHeader } from './proto-chrome';
 import './styles/proto-base.css';
-import { routeToneBootstrap } from './route-tones';
-import { directionPath } from './shared';
 import './styles/route.css';
 import './styles/route-tones.css';
 
 /* Direction B: one trip is the narrative thread, in three stages from loading appointment to invoice. */
 const copy = {
   en: {
-    review: 'Direction B · Indigo route.',
     nav: [{ href: '#trip', label: 'The trip' }, { href: '#stage-after', label: 'Delivered to paid' }, { href: '#for-who', label: 'Who it is for' }, { href: '#road', label: 'Why CrossDock' }],
     title: ['Booked', 'to paid.'],
     lead: 'CrossDock AI reminds the driver of the loading appointment, follows the trip by satellite GPS, WhatsApp and calls, reads the proof of delivery and can leave the trip invoiced and closed in your system.',
@@ -95,7 +92,6 @@ const copy = {
     footer: 'Every trip, followed through. Built by logistics operators.',
   },
   es: {
-    review: 'Dirección B · Ruta índigo.',
     nav: [{ href: '#trip', label: 'El recorrido' }, { href: '#stage-after', label: 'Cumplido y cobro' }, { href: '#for-who', label: 'Para quién es' }, { href: '#road', label: 'Por qué CrossDock' }],
     title: ['Del cargue', 'al cobro.'],
     lead: 'CrossDock AI le recuerda la cita de cargue al conductor, sigue el viaje por satelital, WhatsApp y llamadas, lee los cumplidos y puede dejar el viaje facturado y cerrado en tu sistema.',
@@ -300,14 +296,12 @@ function StopRow({ stop, n, t, Title }: { stop: Stop; n: number; t: Copy; Title:
 
 export function DirectionRoute({ locale }: { locale: Locale }) {
   const t = copy[locale];
-  const demoHref = `${directionPath(locale, 'route')}demo/`;
+  const demoHref = demoPath(locale);
   const roadStart = t.before.stops.length + 1;
   const afterStart = roadStart + t.road.stops.length;
   return (
     <div className="dx dx-route" lang={locale}>
-      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: routeToneBootstrap }} />
-      <ReviewBar locale={locale} label={t.review} />
-      <ProtoHeader locale={locale} slug="route" links={t.nav} demoHref={demoHref} />
+      <ProtoHeader locale={locale} links={t.nav} demoHref={demoHref} />
       <main id="main">
         <section className="rt-hero" aria-labelledby="rt-hero-title">
           <div className="dx-wrap rt-hero-inner">

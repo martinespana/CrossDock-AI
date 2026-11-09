@@ -1,4 +1,4 @@
-/* Demo page in Direction B's indigo. Review route only; the production /demo/ keeps its own colors. */
+/* Demo page in the site's indigo. */
 .demo-indigo { --accent: #f6d364; --accent-ink: #111932; --ink: #111932; --muted: #5e6780; }
 html body .demo-indigo .site-header.demo-header { background: #1c2a58; color: #f7f5ee; border-bottom-color: #3a4a7c; }
 .demo-indigo .site-header.demo-header .language-switch { border-color: #576892; color: #c1cbdf; }

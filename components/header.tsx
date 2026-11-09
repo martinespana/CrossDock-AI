@@ -8,16 +8,16 @@ const copy = {
   es: { home: 'Inicio de CrossDock AI', back: 'Volver al sitio', navigation: 'Navegación principal', approach: 'Nuestro enfoque', useCases: 'Casos de uso', why: 'Por qué CrossDock', demo: 'Agendar una demo', close: 'Cerrar navegación', open: 'Abrir navegación', mobile: 'Navegación móvil', language: 'Elegir idioma' },
 };
 
-export function Header({ locale = 'en', variant = 'default', homeHref, languagePaths }: { locale?: 'en' | 'es'; variant?: 'default' | 'demo'; homeHref?: string; languagePaths?: { en: string; es: string } }) {
+export function Header({ locale = 'en', variant = 'default' }: { locale?: 'en' | 'es'; variant?: 'default' | 'demo' }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const text = copy[locale];
-  const home = homeHref ?? (locale === 'es' ? '/es/' : '/');
+  const home = locale === 'es' ? '/es/' : '/';
   const localPath = pathname?.replace(/^\/es(?=\/|$)/, '');
   const isPrivacy = localPath?.startsWith('/privacy');
   const isDemo = localPath?.startsWith('/demo');
-  const english = languagePaths?.en ?? (isPrivacy ? '/privacy/' : isDemo ? '/demo/' : '/');
-  const spanish = languagePaths?.es ?? (isPrivacy ? '/es/privacy/' : isDemo ? '/es/demo/' : '/es/');
+  const english = isPrivacy ? '/privacy/' : isDemo ? '/demo/' : '/';
+  const spanish = isPrivacy ? '/es/privacy/' : isDemo ? '/es/demo/' : '/es/';
   return <header className={`site-header${variant === 'demo' ? ' demo-header' : ''}`}>
     <div className="container header-inner">
       <a className="wordmark" href={home} aria-label={text.home}><Mark />cross-dock.ai</a>

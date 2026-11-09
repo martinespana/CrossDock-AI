@@ -1,5 +1,7 @@
-import { DemoPage } from '@/components/demo-page';
+import type { Viewport } from 'next';
+import { RouteDemo } from '@/components/directions/route-demo';
 import { localizedMetadata } from '@/lib/i18n';
 
 export const metadata = localizedMetadata('es', 'demo');
-export default function Demo() { return <DemoPage locale="es" />; }
+export const viewport: Viewport = { themeColor: '#1C2A58' };
+export default function Demo() { return <RouteDemo locale="es" />; }

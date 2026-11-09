@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Brand() {
   return <main id="main" className="brand-lab">
-    <header className="brand-lab-header container"><a href="/es/" className="wordmark"><Mark />cross-dock.ai</a><div className="brand-header-actions"><a href="/brand/directions/" className="text-link">Direcciones de rediseño <Arrow /></a><a href="/review/CrossDock-review.html" download="CrossDock-review.html" className="text-link">Descargar para socios <Arrow /></a><a href="/es/" className="text-link">Volver al sitio <Arrow /></a></div></header>
+    <header className="brand-lab-header container"><a href="/es/" className="wordmark"><Mark />cross-dock.ai</a><div className="brand-header-actions"><a href="/review/CrossDock-review.html" download="CrossDock-review.html" className="text-link">Descargar para socios <Arrow /></a><a href="/es/" className="text-link">Volver al sitio <Arrow /></a></div></header>
     <div className="container brand-lab-content"><div className="brand-lab-intro"><p className="mono">EXPLORACIÓN DE MARCA / COLORES PROVISIONALES</p><h1>Una marca<br />en movimiento.</h1><p>Cinco paletas. Dos direcciones visuales. Una nueva propuesta amarilla que conecta con tus marcas y lleva la idea de coordinación a una composición con más profundidad.</p></div>
     <div className="brand-recommendation"><span className="mono">NUEVA DIRECCIÓN</span><p><strong>Amarillo + carbón, con capas y rutas.</strong> Un lenguaje gráfico propio para expresar movimiento entre sistemas, sin convertir la marca en una transportadora tradicional. El amarillo exacto sigue abierto a los colores de tus marcas.</p></div>
     <PaletteExplorer />

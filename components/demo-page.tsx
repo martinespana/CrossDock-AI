@@ -53,14 +53,14 @@ const copy = {
   },
 };
 
-export function DemoPage({ locale = 'en', homeHref, languagePaths }: { locale?: Locale; homeHref?: string; languagePaths?: { en: string; es: string } }) {
+export function DemoPage({ locale = 'en' }: { locale?: Locale }) {
   const text = copy[locale];
   const bookingUrl = new URL(siteConfig.demoBookingUrl);
   bookingUrl.searchParams.set('hl', locale);
   const embedUrl = new URL(bookingUrl);
   embedUrl.searchParams.set('gv', 'true');
   return <>
-    <Header locale={locale} variant="demo" homeHref={homeHref} languagePaths={languagePaths} />
+    <Header locale={locale} variant="demo" />
     <main id="main" className="demo-page" aria-labelledby="demo-heading">
       <div className="demo-atmosphere" aria-hidden="true">
         <Mark className="demo-watermark" />
@@ -102,7 +102,7 @@ export function DemoPage({ locale = 'en', homeHref, languagePaths }: { locale?: 
       <footer className="container demo-footer">
         <p>© {new Date().getFullYear()} CrossDock AI. {text.rights}</p>
         <nav aria-label={locale === 'es' ? 'Enlaces de la página' : 'Page links'}>
-          <a href={homeHref ?? homePath(locale)}>{text.back}</a>
+          <a href={homePath(locale)}>{text.back}</a>
           <a href={privacyPath(locale)}>{text.privacy}</a>
         </nav>
       </footer>
