@@ -1,0 +1,10 @@
+/* Privacy page on the site's indigo chrome. */
+.pv { --pv-measure: 820px; max-width: var(--pv-measure); padding-block: 64px 104px; }
+.pv-back { display: block; width: fit-content; margin-bottom: 36px; font-size: 15px; font-weight: 550; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.dx-route .pv h1 { margin-top: 18px; font-size: clamp(42px, 5vw, 62px); line-height: 1.02; font-weight: 680; letter-spacing: -.055em; }
+.pv-draft { margin-top: 28px; padding: 16px 18px; border: 1.5px solid var(--rt-ink); border-radius: 8px; background: var(--rt-soft); font-size: 14px; line-height: 1.6; }
+.pv section { margin-top: 40px; }
+.dx-route .pv h2 { margin-top: 0; font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -.03em; }
+.pv section p { margin-top: 12px; color: var(--rt-muted); font-size: 16px; line-height: 1.7; }
+.pv section a { color: var(--rt-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .pv { padding-block: 40px 72px; } }

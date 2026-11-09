@@ -2,7 +2,7 @@
 
 ## Diseño
 
-Para cualquier página, sección o mock nuevo, usa la skill `crossdock-design` (`.claude/skills/crossdock-design/`). La landing (`components/landing.tsx` + `app/globals.css`) es la referencia visual.
+Para cualquier página, sección o mock nuevo, usa la skill `crossdock-design` (`.claude/skills/crossdock-design/`). La página publicada (`components/directions/direction-route.tsx` + `components/directions/styles/route.css` y `route-tones.css`) es la referencia visual.
 
 Skills complementarias (origen, licencia y conflictos en `.claude/skills/SOURCES.md`):
 - `frontend-design`: dirección de arte y crítica visual. Si choca con `crossdock-design`, manda `crossdock-design`.

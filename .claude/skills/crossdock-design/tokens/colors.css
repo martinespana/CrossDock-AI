@@ -1,33 +1,29 @@
-/* ─────────────────────────────────────────────────────────────
-   CrossDock AI — Color tokens (de app/globals.css)
-   Papel y tinta monocromo + UN acento. El acento cambia con
-   html[data-palette]; lime es el default.
-   ───────────────────────────────────────────────────────────── */
+/* CrossDock AI: color tokens, from components/directions/styles/route-tones.css.
+   Indigo surface, paper for reading, one yellow accent. */
 :root {
-  --paper: #f9f9f9;    /* fondo de página */
-  --surface: #f1f1f1;  /* paneles suaves */
-  --white: #ffffff;    /* tarjetas, inputs */
-  --ink: #1f1f1f;      /* texto, botón primario, bloques oscuros */
-  --muted: #6b6b6b;    /* texto secundario */
-  --line: #dfdfdf;     /* todos los bordes */
-  --accent: #c5ee9c;   /* lime (default) */
-  --accent-ink: #2d2d2d;
-  --accent-soft: color-mix(in srgb, var(--accent) 16%, white);
-  --accent-line: color-mix(in srgb, var(--accent) 34%, #d6d6d6);
+  --rt-surface: #1c2a58; --rt-on-surface: #f7f5ee; --rt-on-surface-2: #c1cbdf; --rt-surface-line: rgba(247, 245, 238, .22);
+  --rt-signal: #f6d364; --rt-on-signal: #111932; --rt-on-signal-2: #4a4325;
+  --rt-paper: #f7f8fb; --rt-ink: #111932; --rt-muted: #4c556d; --rt-faint: #5e6780; --rt-heading-soft: #7f879b; --rt-line: #dde1ea;
+  --rt-band: #eceff6; --rt-soft: #fbf1cc; --rt-panel: #ffffff; --rt-panel-line: #e8eaf0;
+  --rt-road: #f6d364; --rt-road-dash: #1c2a58; --rt-road-casing: #2c3b6c;
+  --rt-event-bg: #2f3d67; --rt-event-line: #576892; --rt-event-shadow: #101a3b;
+  --rt-night: #18244c; --rt-night-2: #24315e; --rt-night-line: #3a4a7c; --rt-night-muted: #c1cbdf;
 
-  /* Grises de apoyo usados directo en el CSS de producción */
-  --gray-heading: #919191; /* .muted-heading */
-  --gray-number: #a2a2a2;  /* /01, 01 / */
-  --band: #efefef;         /* banda .approach-section y footer */
-
-  /* Bandas oscuras */
-  --dark-band: #232323;    /* .operators-section */
-  --dark-card: #20241f;    /* .demo-invitation */
-  --dark-demo: #171c19;    /* header y página demo */
+  /* Aliases used by the older component classes */
+  --paper: var(--rt-paper);
+  --surface: var(--rt-band);
+  --white: #ffffff;
+  --ink: var(--rt-ink);
+  --muted: var(--rt-muted);
+  --line: var(--rt-line);
+  --accent: var(--rt-signal);
+  --accent-ink: var(--rt-on-signal);
+  --accent-soft: var(--rt-soft);
+  --accent-line: #e8cf7f;
+  --gray-heading: var(--rt-heading-soft);
+  --gray-number: var(--rt-faint);
+  --band: var(--rt-band);
+  --dark-band: var(--rt-night);
+  --dark-card: var(--rt-night-2);
+  --dark-demo: var(--rt-surface);
 }
-
-html[data-palette='lime']   { --accent: #C5EE9C; --accent-ink: #13201B; }
-html[data-palette='cobalt'] { --accent: #315CFD; --accent-ink: #FFFFFF; --paper: #F8F9FC; --ink: #171B24; }
-html[data-palette='petrol'] { --accent: #007F78; --accent-ink: #FFFFFF; --paper: #F7FAF9; --ink: #172321; }
-html[data-palette='orange'] { --accent: #E97435; --accent-ink: #171B19; --paper: #FCF9F6; --ink: #241D19; }
-html[data-palette='yellow'] { --accent: #F4D83A; --accent-ink: #191B1A; --paper: #F8F7F2; --ink: #191B1A; }

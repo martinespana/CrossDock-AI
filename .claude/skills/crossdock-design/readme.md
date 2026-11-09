@@ -1,77 +1,69 @@
 # CrossDock AI Design System
 
-**CrossDock AI** — *The AI operations layer for logistics. / La capa de IA para tu operación logística.*
+**CrossDock AI** — *Booked to paid. / Del cargue al cobro.*
 
-CrossDock AI pone agentes de IA entre los equipos, sistemas (TMS, ERP, WMS) y canales (correo, WhatsApp, GPS) de una operación logística para preparar actualizaciones, seguimientos, documentos y próximos pasos, con revisión humana donde hace falta. No reemplaza sistemas: es una capa encima. Fundado por operadores logísticos en Colombia, con visión global.
+CrossDock AI pone agentes de IA a trabajar en cada viaje: le recuerda la cita de cargue al conductor, sigue el viaje por satelital, WhatsApp y llamadas, lee los cumplidos y puede dejar el viaje facturado y cerrado en el sistema. Las personas revisan lo importante.
 
-**Producto/superficie:** sitio de marketing Next.js 16 (App Router, export estático + standalone en Hostinger), bilingüe `/` (EN) y `/es/` (ES). Páginas actuales: landing, demo (`/demo/`), privacidad, laboratorio de marca (`/brand/`).
+**Producto/superficie:** sitio Next.js 16 (App Router, standalone en Hostinger), bilingüe `/` (EN) y `/es/` (ES). Páginas: inicio, demo (`/demo/`), privacidad y laboratorio de marca (`/brand/`).
 
-**Audiencia:** gerentes de operaciones, transporte y comercio electrónico B2B. Personas ocupadas que quieren ver rápido qué cambia en su día a día.
+**Audiencia:** gerentes de operaciones, transporte y comercio electrónico B2B.
+
+**Libro de marca completo:** https://claude.ai/artifact/8abSdUQNoJhCKiD3QTCUKF
 
 **Fuente de verdad** (lee estos archivos antes de diseñar):
-- `components/landing.tsx` — la página de referencia, con estructura y copy finales.
-- `app/globals.css` — todos los estilos de producción. `app/demo.css` es la página demo (variante oscura). `app/kinetic.css` es una dirección de arte **opcional** en preview (`?direction=kinetic`), no la base.
-- `lib/palettes.ts` — paletas de acento en exploración (lime por defecto).
+- `components/directions/direction-route.tsx`: la página de inicio, con estructura y textos finales.
+- `components/directions/styles/route.css` y `route-tones.css`: estilos y colores `--rt-*` de producción.
+- `components/directions/styles/route-demo.css`: pantalla de demo en índigo.
+- `components/directions/proto-header.tsx`, `proto-chrome.tsx`: encabezado y pie de página.
+- `components/landing.tsx`, `app/globals.css` y `lib/palettes.ts` son del diseño anterior: ya no se muestran en inicio. No los uses como referencia visual.
 
 ## Principios de diseño
 
-1. **Sobrio y editorial.** Parece una ficha técnica de sala de control, no publicidad. El espacio en blanco y la tipografía hacen el trabajo.
-2. **Un solo acento por vista.** Todo es papel y tinta en grises; el acento marca la acción o el nodo "agente".
-3. **Secciones numeradas** con la misma anatomía: etiqueta → título + intro → grilla → caption.
-4. **Mostrar el flujo, no adjetivos.** Diagramas de entradas → agente → acciones (`OperationsVisual`, `approach-map`, mini demos) en lugar de ilustraciones o fotos.
-5. **Humano en el loop.** El copy siempre deja claro que las personas revisan las decisiones.
-6. **Honestidad.** Ejemplos ilustrativos se rotulan como tales ("Illustrative workflows with sample data").
+1. **Un viaje como hilo.** La narrativa y el arte siguen una ruta con tres etapas: antes del viaje, en la carretera y después de la entrega.
+2. **Un solo acento.** Índigo y papel hacen el trabajo; el amarillo marca la acción y la ruta. Proporción en inicio: 49 % claros, 44 % índigo, 7 % amarillo.
+3. **Mostrar el producto en acción.** Tarjetas con conversaciones, consultas, cumplidos y registros, en lugar de adjetivos.
+4. **Las personas deciden.** Los agentes resuelven lo que pueden y preparan lo demás. Tu equipo revisa lo importante.
 
 ## CONTENT FUNDAMENTALS
 
-- **Idiomas:** cada texto existe en EN y ES. Español colombiano neutro, tuteo ("tu operación", "Agenda una demo"). Nunca traducir literal: "Less chasing. More moving." → "Menos persecución. Más movimiento." solo si suena natural; si no, reescribe.
-- **Frases cortas y declarativas, siempre con punto final**, incluso en títulos: "Freight moves. / The coordination never stops."
-- **Títulos en pares de dos líneas** (`<br />`): afirmación + consecuencia. La segunda línea puede ir en gris (`.muted-heading`).
-- **Intros a la derecha del título: exactamente dos líneas cortas.**
-- **Etiquetas / overlines:** MAYÚSCULAS en mono: "THE WORK BETWEEN THE SYSTEMS", "OPERATIONAL WORKFLOW".
-- **Botones = verbo + objeto, sentence case, con flecha:** "Book a demo →", "Explore How It Works →" / "Agendar una demo →".
-- **Vocabulario:** operation, workflow, shipment, exception, follow-up, next step, coordinate, review / operación, flujo, envío, novedad, seguimiento, próximo paso, coordinar, revisión. EVITAR: "revolucionario", "disruptivo", "magia", "100% automático", promesas de cifras sin datos.
-- **Sin emoji.** Sin signos de exclamación.
+- **Idiomas:** cada texto existe en EN y ES. Español colombiano, tuteo. Adapta, no traduzcas literal.
+- **Frases cortas y declarativas, con punto final**, incluso en títulos.
+- **Títulos en dos líneas cuando se pueda:** afirmación y consecuencia. La segunda puede ir en `--rt-heading-soft`.
+- **Antetítulos:** clase `.rt-kicker`, en Geist con punto amarillo. El mono en mayúsculas queda solo en la pantalla de demo.
+- **Botones = verbo + objeto, con flecha.** El principal es "Book a demo" / "Agendar una demo".
+- **Vocabulario:** cumplido / proof of delivery, novedad / exception, cita de cargue / loading appointment, envío y viaje / shipment and trip, satelital / satellite GPS.
+- **Se puede decir:** la transportadora asigna la cita y CrossDock se la recuerda al conductor y le hace seguimiento; el agente puede resolver el 70% de las novedades; CrossDock lee e interpreta los cumplidos y el equipo revisa; CrossDock puede facturar y dejar el viaje cerrado, lo que agiliza el cobro y el pago.
+- **No se dice:** que CrossDock agenda la cita o paga al transportador; "early stage", "coming soon", listas de espera; clientes, cifras o certificaciones que no existan.
+- **Sin emojis ni signos de exclamación.** Los viajes de ejemplo no llevan letreros de "ilustrativo" y nunca nombran clientes reales.
 
 ## VISUAL FOUNDATIONS
 
-- **Colores:** papel `--paper #F9F9F9`, superficie `--surface #F1F1F1`, tarjetas `--white`, tinta `--ink #1F1F1F`, texto secundario `--muted #6B6B6B`, líneas `--line #DFDFDF`. Grises puntuales del CSS: `#919191` (heading en gris), `#A2A2A2` (números), `#EFEFEF` (banda de sección y footer). Acento `--accent` + `--accent-ink` (texto sobre acento), más `--accent-soft` y `--accent-line` derivados con `color-mix`. Bandas oscuras: `#232323` (operators) y `#20241F`/`#171C19` (demo).
-- **Paletas:** `html[data-palette='lime' | 'cobalt' | 'petrol' | 'orange' | 'yellow']` cambian `--accent`, `--accent-ink` y a veces `--paper`/`--ink`. Diseña siempre con tokens para que todas funcionen.
-- **Tipografía:** Geist (variable 100–900, local) para todo. Mono del sistema (`.mono`) solo en etiquetas MAYÚSCULAS 6–10px con tracking `.06–.08em`. Pesos display intermedios (480–490), nunca bold en títulos.
-  - `h1` `clamp(54px,5.15vw,80px)` / 490 / `-.065em` / 1.035 (ES: `.hero-heading-es`, un paso más chico). Termina con `.accent-period`.
-  - `h2` `clamp(35px,3.4vw,52px)` / 480 / `-.055em` / 1.12. En CTA y banda oscura sube a `clamp(43–44px, 4.3–4.4vw, 66px)`.
-  - `h3` 18–24px / 500 / `-.035em`.
-  - Lead del hero 17px; cuerpo 12–13px `--muted` con line-height 1.7–1.9 y `max-width` 285–400px.
-- **Fondos:** planos. Sin gradientes, sin fotos, sin texturas. Única excepción: la retícula de puntos tenue dentro de `.operations-visual` y el arte de ruta en la demo.
-- **Bordes:** 1px `--line` en todo. Las grillas se separan con bordes verticales (`.problem-block`) o tarjetas con borde, no con sombras.
-- **Radios:** pequeños: 2–4px controles y chips, 6px tarjetas, 7–10px visuales. Excepción firmada: `.demo-invitation` `4px 28px 4px 4px`.
-- **Sombras:** casi nunca. Solo la sombra plana desplazada `7px 7px 0 #DEDFD7` de `.demo-invitation`. Nada de sombras difusas.
-- **Transparencia/blur:** solo el header sticky (`rgba(248,248,248,.96)` + blur 14px).
-- **Animación:** `.18s ease` en hovers; la flecha del botón se mueve `translateX(3px)`; links subrayan con `text-underline-offset: 5px`. Loops lentos (4s) solo en visuales de flujo. Todo se apaga con `prefers-reduced-motion`.
-- **Layout:** `.container` = `min(1344px, 100% - 112px)`. Secciones con `.section-pad` (104px arriba/abajo). Grillas de 3 columnas o 2 columnas (hero, CTA, operators) con gap 60–100px. Breakpoints: 1500 / 1150 / 900 / 700 / 365px; en 900px el nav pasa a menú, en 700px las grillas a 1 columna.
-- **Imaginería:** ninguna fotografía. El único arte es el `Mark` (cuatro cuadrados con aspa) y diagramas de flujo hechos con HTML/SVG.
+- **Colores:** índigo `--rt-surface #1C2A58`, noche `--rt-night #18244C`, amarillo `--rt-signal #F6D364`, tinta `--rt-ink #111932`, papel `--rt-paper #F7F8FB`, crema `--rt-on-surface #F7F5EE`. Nunca texto amarillo sobre claros (1.4:1). Sobre amarillo, texto `--rt-on-signal`.
+- **Tipografía:** Geist variable, local. Inicio `clamp(56px, 8vw, 124px)` / 720 / `-.07em` / .92. Sección `clamp(34px, 4.2vw, 62px)` / 680 / `-.055em`. Momento `clamp(22px, 2.2vw, 30px)` / 650 / `-.04em`. Entradilla 20px; cuerpo 16px; tarjetas 14px. Mínimo 12px.
+- **Fondos:** planos, alternando `--rt-paper`, `--rt-band`, `--rt-surface` y `--rt-night`.
+- **La ruta:** línea `--rt-road` con borde `--rt-road-casing` y punteado `--rt-road-dash`; paradas en círculo y vehículo en cuadrado amarillo redondeado.
+- **Bordes y radios:** tarjetas con 1.5px `--rt-ink` y 10px; botones 6px; tarjetas grandes 12px; tiquete 16px; píldoras 20px.
+- **Sombras:** solo planas: `5px 5px 0 #101A3B` y `10px 10px 0 #111932`.
+- **Animación:** la ruta se dibuja al cargar y el vehículo avanza despacio. Todo se apaga con `prefers-reduced-motion`.
+- **Layout:** contenedor `min(1280px, 100% - 64px)`; en móvil `100% - 32px`. Secciones 104-120px en escritorio y 72px en móvil.
+- **Imaginería:** sin fotos genéricas. El arte es el `Mark`, la ruta y las tarjetas de producto.
 
 ## ICONOGRAPHY
 
-- **Sistema propio** en `components/icons.tsx`: `Arrow`, `Mark` y `Icon name=…` (`mail`, `message`, `location`, `system`, `grid`, `file`, `check`, `alert`, `clock`, `link`). Grilla 24px, trazo 1.4px, `currentColor`, line caps redondeados. Nombre desconocido cae en `grid`.
-- Para un icono nuevo, agrégalo al mapa `paths` de `Icon` con el mismo estilo. Sin librerías de iconos, sin emoji, sin caracteres unicode como iconos (salvo `↗` en links externos y `☰`/`×` del menú, que ya existen).
-- **Logo:** wordmark `cross-dock.ai` en minúsculas (22px / 630 / `-.05em`) precedido del `Mark` 29px. App icon: `assets/logos/app-icon.svg` (mark lime sobre `#171916`).
+- **Sistema propio** en `components/icons.tsx`: `Arrow`, `Mark` e `Icon name=…` (`mail`, `message`, `location`, `system`, `grid`, `file`, `check`, `alert`, `clock`, `link`, `phone`, `signal`, `route`, `team`). Grilla 24px, trazo 1.4px, `currentColor`.
+- **Logo:** wordmark `cross-dock.ai` en minúsculas (21px / 630 / `-.05em`) con el `Mark`. App icon: `assets/logos/app-icon.svg` (mark amarillo sobre índigo).
 
 ## Índice
 
 | Ruta | Contenido |
 |---|---|
 | `styles.css` | Entrada para prototipos (solo `@import`s) |
-| `tokens/` | `colors.css` (+ paletas), `typography.css`, `spacing.css`, `effects.css`, `fonts.css` |
-| `components/crossdock-ui.css` | Copia literal de las clases de `app/globals.css` para prototipos HTML |
-| `components/*/<Name>.prompt.md` | Uso de cada componente/patrón de la casa con ejemplo y archivo fuente |
-| `guidelines/*.card.html` | Especímenes: colores, tipografía, botones, anatomía de sección, marca |
+| `tokens/` | `colors.css` (`--rt-*` y alias), `typography.css`, `spacing.css`, `effects.css`, `fonts.css` |
+| `guidelines/*.card.html` | Especímenes de color, tipografía y marca |
 | `assets/logos/`, `assets/fonts/` | App icon SVG, Geist woff2 (+ licencia OFL), `og-reference.png` |
-| `NUEVA-PAGINA.md` | Checklist para crear una página de producción en este repo |
+| `NUEVA-PAGINA.md` | Checklist para crear una página de producción |
 
 ## Caveats
 
-- **El acento aún no es final:** `lib/palettes.ts` explora 5 paletas; lime es el default. No escribas hex del acento, usa `var(--accent)`.
-- `kinetic.css` es una dirección alternativa en evaluación. No la uses salvo que te lo pidan.
-- `components/crossdock-ui.css` puede desactualizarse: si algo difiere, manda `app/globals.css`.
-- `SectionLabel` y `MiniDemo` hoy son funciones privadas de `landing.tsx`. Si una página nueva las necesita, muévelas a `components/` y expórtalas en vez de duplicarlas.
+- `components/crossdock-ui.css` y `components/*/<Name>.prompt.md` documentan las clases del diseño anterior. Sirven para estructura, no para estilo. Si algo difiere, manda `components/directions/`.
+- `typography.css` y las tarjetas de tipografía conservan la escala anterior. Para titulares usa los valores de esta guía.

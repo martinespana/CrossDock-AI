@@ -1,6 +1,10 @@
-import { Header } from './header';
-import { Footer } from './footer';
-import { homePath, type Locale } from '@/lib/i18n';
+import { ProtoFooter, ProtoHeader } from './directions/proto-chrome';
+import { navLinks } from './directions/shared';
+import { homePath, privacyPath, type Locale } from '@/lib/i18n';
+import './directions/styles/proto-base.css';
+import './directions/styles/route.css';
+import './directions/styles/route-tones.css';
+import './directions/styles/privacy.css';
 
 const content = {
   en: {
@@ -33,5 +37,19 @@ const content = {
 
 export function PrivacyContent({ locale }: { locale: Locale }) {
   const c = content[locale];
-  return <><Header locale={locale} /><main id="main" className="container privacy-page"><a href={homePath(locale)} className="text-link">← {c.back}</a><p className="section-label mono">{c.label}</p><h1>{c.title}</h1><div className="privacy-draft">{c.draft}</div>{c.sections.map(([title,...paragraphs]) => <section key={title}><h2>{title}</h2>{paragraphs.map(p=><p key={p}>{p}</p>)}</section>)}<section><h2>{c.contact}</h2><p>{c.contactStart}<a href={`${homePath(locale)}demo/`}>{c.contactLink}</a>{c.contactEnd}</p></section></main><Footer locale={locale} /></>;
+  const home = homePath(locale);
+  return (
+    <div className="dx dx-route" lang={locale}>
+      <ProtoHeader locale={locale} links={navLinks[locale].map(link => ({ ...link, href: home + link.href }))} languagePaths={{ en: privacyPath('en'), es: privacyPath('es') }} />
+      <main id="main" className="dx-wrap pv">
+        <a href={home} className="pv-back">← {c.back}</a>
+        <p className="rt-kicker">{c.label}</p>
+        <h1>{c.title}</h1>
+        <div className="pv-draft">{c.draft}</div>
+        {c.sections.map(([title, ...paragraphs]) => <section key={title}><h2>{title}</h2>{paragraphs.map(p => <p key={p}>{p}</p>)}</section>)}
+        <section><h2>{c.contact}</h2><p>{c.contactStart}<a href={`${home}demo/`}>{c.contactLink}</a>{c.contactEnd}</p></section>
+      </main>
+      <ProtoFooter locale={locale} />
+    </div>
+  );
 }

@@ -4,57 +4,66 @@ import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const { createCanvas, GlobalFonts } = require('@napi-rs/canvas');
+const { createCanvas, GlobalFonts, Path2D } = require('@napi-rs/canvas');
 const fontPath = fileURLToPath(new URL('../public/fonts/geist-latin.woff2', import.meta.url));
 const registered = GlobalFonts.registerFromPath(fontPath, 'CrossDock Geist');
 const family = registered ? 'CrossDock Geist' : 'Arial';
 
+const INDIGO = '#1c2a58', YELLOW = '#f6d364', CREAM = '#f7f5ee', MUTED = '#c1cbdf', CASING = '#2c3b6c', INK = '#111932';
+const ROUTE = 'M-20 548 C 150 512, 240 548, 300 532 C 480 486, 560 476, 640 486 C 800 506, 880 546, 980 512 C 1060 484, 1150 474, 1230 444';
+const STOPS = [[300, 532], [640, 486], [980, 512]];
+
 const variants = [
-  {
-    file: 'og.png',
-    heading: ['The AI operations', 'layer for logistics.'],
-    subtitle: 'Built by logistics operators. For your daily operation.',
-    cta: 'Book a demo',
-    footer: 'LOGISTICS EXPERIENCE · APPLIED AI · GLOBAL OUTLOOK',
-  },
-  {
-    file: 'og-es.png',
-    heading: ['La capa de IA para', 'tu operación logística.'],
-    subtitle: 'Creado por operadores logísticos. Para tu operación diaria.',
-    cta: 'Agendar una demo',
-    footer: 'EXPERIENCIA LOGÍSTICA · IA APLICADA · VISIÓN GLOBAL',
-  },
+  { file: 'og.png', heading: ['Booked', 'to paid.'], subtitle: 'AI agents for logistics operations.', stops: ['Loading appointment', 'On the road', 'Invoice and close'] },
+  { file: 'og-es.png', heading: ['Del cargue', 'al cobro.'], subtitle: 'Agentes de IA para operaciones logísticas.', stops: ['Cita de cargue', 'En ruta', 'Cumplido y factura'] },
 ];
+
+const text = (ctx, value, x, y, font, color, spacing = '0px', align = 'left') => {
+  ctx.font = font; ctx.fillStyle = color; ctx.letterSpacing = spacing; ctx.textAlign = align; ctx.fillText(value, x, y);
+};
 
 for (const variant of variants) {
   const canvas = createCanvas(1200, 630);
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#f8f8f8';
+  ctx.fillStyle = INDIGO;
   ctx.fillRect(0, 0, 1200, 630);
-  ctx.fillStyle = '#202020';
-  ctx.font = `28px "${family}"`;
-  ctx.fillText('cross-dock.ai', 64, 70);
-  ctx.font = `76px "${family}"`;
-  variant.heading.forEach((line, index) => {
-    ctx.fillText(line, 60, 238 + index * 92);
+
+  // Logo: same geometry as Mark in components/icons.tsx, on a 40-unit grid.
+  ctx.save();
+  ctx.translate(58, 42);
+  ctx.scale(1.05, 1.05);
+  ctx.fillStyle = YELLOW;
+  ctx.fill(new Path2D('M7 7h9v9H7zm17 0h9v9h-9zM7 24h9v9H7zm17 0h9v9h-9z'));
+  ctx.strokeStyle = YELLOW;
+  ctx.lineWidth = 4;
+  ctx.stroke(new Path2D('m12 12 16 16M28 12 12 28'));
+  ctx.restore();
+  text(ctx, 'cross-dock.ai', 112, 76, `600 32px "${family}"`, CREAM, '-1.6px');
+
+  variant.heading.forEach((line, index) => text(ctx, line, 60, 222 + index * 122, `700 134px "${family}"`, CREAM, '-9px'));
+  text(ctx, variant.subtitle, 64, 420, `400 30px "${family}"`, MUTED, '-.4px');
+
+  const route = new Path2D(ROUTE);
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = CASING; ctx.lineWidth = 28; ctx.stroke(route);
+  ctx.strokeStyle = YELLOW; ctx.lineWidth = 12; ctx.stroke(route);
+  ctx.strokeStyle = INDIGO; ctx.lineWidth = 2; ctx.setLineDash([12, 14]); ctx.stroke(route); ctx.setLineDash([]);
+
+  STOPS.forEach(([x, y], index) => {
+    if (index === 1) {
+      ctx.fillStyle = YELLOW;
+      ctx.beginPath(); ctx.roundRect(x - 18, y - 18, 36, 36, 8); ctx.fill();
+      ctx.fillStyle = INK;
+      for (const [dx, dy] of [[-9, -9], [3, -9], [-9, 3], [3, 3]]) ctx.fillRect(x + dx, y + dy, 6, 6);
+    } else {
+      ctx.fillStyle = INDIGO; ctx.strokeStyle = YELLOW; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = YELLOW;
+      ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
+    }
+    text(ctx, variant.stops[index], x, y + 54, `600 24px "${family}"`, CREAM, '-.5px', 'center');
   });
-  ctx.fillStyle = '#686868';
-  ctx.font = `24px "${family}"`;
-  ctx.fillText(variant.subtitle, 64, 411);
-  ctx.font = `18px "${family}"`;
-  const buttonWidth = Math.ceil(ctx.measureText(variant.cta).width) + 42;
-  ctx.fillStyle = '#c5ee9c';
-  ctx.fillRect(64, 493, buttonWidth, 57);
-  ctx.fillStyle = '#202020';
-  ctx.fillText(variant.cta, 85, 530);
-  ctx.strokeStyle = '#dedede';
-  ctx.beginPath();
-  ctx.moveTo(64, 580);
-  ctx.lineTo(1136, 580);
-  ctx.stroke();
-  ctx.fillStyle = '#686868';
-  ctx.font = `12px "${family}"`;
-  ctx.fillText(variant.footer, 64, 607);
+
   await writeFile(new URL(`../public/${variant.file}`, import.meta.url), canvas.toBuffer('image/png'));
   process.stdout.write(`Created public/${variant.file} (1200 × 630)\n`);
 }

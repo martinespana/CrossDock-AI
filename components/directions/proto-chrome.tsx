@@ -4,15 +4,14 @@ import { chromeCopy } from './shared';
 
 export { ProtoHeader } from './proto-header';
 
-
-export function ProtoFooter({ locale, tagline, demoHref = demoPath(locale) }: { locale: Locale; tagline: string; demoHref?: string }) {
+export function ProtoFooter({ locale, demoHref = demoPath(locale) }: { locale: Locale; demoHref?: string }) {
   const t = chromeCopy[locale];
   return (
     <footer className="pf">
       <div className="pf-inner">
         <div>
           <a className="ph-wordmark" href={homePath(locale)}><Mark />cross-dock.ai</a>
-          <p>{tagline}</p>
+          <p>{t.tagline}</p>
         </div>
         <nav aria-label={locale === 'es' ? 'Pie de página' : 'Footer'}>
           <a href={demoHref}>{t.demo}</a>

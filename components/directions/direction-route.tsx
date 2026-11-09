@@ -1,6 +1,7 @@
 import { Arrow, Icon, Mark } from '@/components/icons';
 import { demoPath, type Locale } from '@/lib/i18n';
 import { ProtoFooter, ProtoHeader } from './proto-chrome';
+import { navLinks } from './shared';
 import './styles/proto-base.css';
 import './styles/route.css';
 import './styles/route-tones.css';
@@ -8,7 +9,6 @@ import './styles/route-tones.css';
 /* Direction B: one trip is the narrative thread, in three stages from loading appointment to invoice. */
 const copy = {
   en: {
-    nav: [{ href: '#trip', label: 'The trip' }, { href: '#stage-after', label: 'Delivered to paid' }, { href: '#for-who', label: 'Who it is for' }, { href: '#road', label: 'Why CrossDock' }],
     title: ['Booked', 'to paid.'],
     lead: 'CrossDock AI reminds the driver of the loading appointment, follows the trip by satellite GPS, WhatsApp and calls, reads the proof of delivery and can leave the trip invoiced and closed in your system.',
     primary: 'Book a demo',
@@ -89,10 +89,8 @@ const copy = {
     demoBody: 'In 30 minutes we look at how that route is coordinated today and how it would run with CrossDock AI.',
     ticket: { from: 'From', fromValue: 'Your operation today', to: 'To', toValue: 'A demo built around your trips', length: 'Length', lengthValue: '30 min', where: 'Where', whereValue: 'Google Meet', when: 'When', whenValue: 'You choose in Google Calendar' },
     contact: 'Prefer email?',
-    footer: 'Every trip, followed through. Built by logistics operators.',
   },
   es: {
-    nav: [{ href: '#trip', label: 'El recorrido' }, { href: '#stage-after', label: 'Cumplido y cobro' }, { href: '#for-who', label: 'Para quién es' }, { href: '#road', label: 'Por qué CrossDock' }],
     title: ['Del cargue', 'al cobro.'],
     lead: 'CrossDock AI le recuerda la cita de cargue al conductor, sigue el viaje por satelital, WhatsApp y llamadas, lee los cumplidos y puede dejar el viaje facturado y cerrado en tu sistema.',
     primary: 'Agendar una demo',
@@ -173,7 +171,6 @@ const copy = {
     demoBody: 'En 30 minutos revisamos cómo se coordina hoy esa ruta y cómo funcionaría con CrossDock AI.',
     ticket: { from: 'Origen', fromValue: 'Tu operación hoy', to: 'Destino', toValue: 'Una demo enfocada en tus viajes', length: 'Duración', lengthValue: '30 min', where: 'Lugar', whereValue: 'Google Meet', when: 'Cuándo', whenValue: 'Eliges en Google Calendar' },
     contact: '¿Prefieres escribirnos?',
-    footer: 'Cada viaje, acompañado. Creado por operadores logísticos.',
   },
 };
 
@@ -301,7 +298,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
   const afterStart = roadStart + t.road.stops.length;
   return (
     <div className="dx dx-route" lang={locale}>
-      <ProtoHeader locale={locale} links={t.nav} demoHref={demoHref} />
+      <ProtoHeader locale={locale} links={navLinks[locale]} demoHref={demoHref} />
       <main id="main">
         <section className="rt-hero" aria-labelledby="rt-hero-title">
           <div className="dx-wrap rt-hero-inner">
@@ -427,7 +424,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
           </div>
         </section>
       </main>
-      <ProtoFooter locale={locale} tagline={t.footer} demoHref={demoHref} />
+      <ProtoFooter locale={locale} demoHref={demoHref} />
     </div>
   );
 }

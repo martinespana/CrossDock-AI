@@ -4,7 +4,7 @@ import { Arrow, Mark } from '@/components/icons';
 import { demoPath, homePath, type Locale } from '@/lib/i18n';
 import { chromeCopy } from './shared';
 
-export function ProtoHeader({ locale, links, ctaIcon = true, demoHref = demoPath(locale) }: { locale: Locale; links: { href: string; label: string }[]; ctaIcon?: boolean; demoHref?: string }) {
+export function ProtoHeader({ locale, links, ctaIcon = true, demoHref = demoPath(locale), languagePaths = { en: homePath('en'), es: homePath('es') } }: { locale: Locale; links: { href: string; label: string }[]; ctaIcon?: boolean; demoHref?: string; languagePaths?: { en: string; es: string } }) {
   const [open, setOpen] = useState(false);
   const t = chromeCopy[locale];
   return (
@@ -13,8 +13,8 @@ export function ProtoHeader({ locale, links, ctaIcon = true, demoHref = demoPath
         <a className="ph-wordmark" href={homePath(locale)} aria-label={t.home}><Mark />cross-dock.ai</a>
         <nav className="ph-nav" aria-label={t.nav}>{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
         <nav className="ph-lang" aria-label={t.language}>
-          <a href={homePath('en')} hrefLang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
-          <a href={homePath('es')} hrefLang="es" lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+          <a href={languagePaths.en} hrefLang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+          <a href={languagePaths.es} hrefLang="es" lang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
         </nav>
         <a className="ph-cta" href={demoHref}>{t.demo}{ctaIcon ? <Arrow /> : null}</a>
         <button type="button" className="ph-menu" aria-expanded={open} aria-controls="ph-mobile" aria-label={open ? t.close : t.open} onClick={() => setOpen(value => !value)}>
