@@ -19,6 +19,10 @@ export function Icon({ name, ...props }: Props & { name: string }) {
     alert: <><path d="m12 3 10 18H2Z" /><path d="M12 9v5m0 3h.01" /></>,
     clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
     link: <><path d="m10 13 4-4m-6 6-2 2a4 4 0 0 1-5-6l4-4a4 4 0 0 1 6 0m2 2 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 0)" /></>,
+    phone: <path d="M7.5 3.5h-2a2 2 0 0 0-2 2.2A16 16 0 0 0 18.3 20.5a2 2 0 0 0 2.2-2v-2a1.5 1.5 0 0 0-1.1-1.4l-3-.9a1.5 1.5 0 0 0-1.5.4l-1.2 1.2a12 12 0 0 1-5.5-5.5l1.2-1.2a1.5 1.5 0 0 0 .4-1.5l-.9-3A1.5 1.5 0 0 0 7.5 3.5Z" />,
+    signal: <><circle cx="12" cy="13" r="2" /><path d="M8.5 9.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.6 6.6a9 9 0 0 0 0 12.8m12.8-12.8a9 9 0 0 1 0 12.8" /></>,
+    route: <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" /></>,
+    team: <><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.5m2.5 8a5.5 5.5 0 0 0-3-4.9" /></>,
   };
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name] ?? paths.grid}</svg>;
 }

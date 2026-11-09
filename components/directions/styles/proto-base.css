@@ -1,0 +1,96 @@
+/* Review-only prototypes. Everything is scoped under .dx so production pages are untouched. */
+.dx {
+  --d-bg: #f9f9f9;
+  --d-ink: #1f1f1f;
+  --d-muted: #5f5f5f;
+  --d-line: #dfdfdf;
+  --d-accent: var(--accent);
+  --d-accent-ink: var(--accent-ink);
+  --d-header-bg: rgba(249, 249, 249, .94);
+  --d-focus: var(--d-ink);
+  --d-wrap: min(1280px, calc(100% - 64px));
+  background: var(--d-bg);
+  color: var(--d-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+:where(.dx) *, :where(.dx) *::before, :where(.dx) *::after { box-sizing: border-box; }
+:where(.dx) :where(h1, h2, h3, h4, p, figure, ul, ol, dl, dd) { margin: 0; }
+:where(.dx) :where(ul, ol) { padding: 0; list-style: none; }
+:where(.dx) :where(h1, h2, h3) { text-wrap: balance; }
+:where(.dx) p { text-wrap: pretty; }
+:where(.dx) a { color: inherit; text-decoration: none; }
+.dx a:focus-visible, .dx button:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 3px; border-radius: 2px; }
+.dx-wrap { width: var(--d-wrap); margin-inline: auto; }
+.dx .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dx [translate='no'] { font-style: inherit; }
+
+/* Review bar */
+.proto-review-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 32px; background: #111; color: #e8e8e8; font-size: 12px; line-height: 1.4; }
+.proto-review-bar strong { font-weight: 600; color: #fff; }
+.proto-review-links { display: flex; gap: 18px; flex-shrink: 0; }
+.proto-review-links a { text-decoration: underline; text-underline-offset: 3px; }
+.proto-review-bar a:focus-visible { outline-color: #fff; }
+
+/* Header structure */
+.ph { position: sticky; top: 0; z-index: 40; background: var(--d-header-bg); border-bottom: 1px solid var(--d-line); backdrop-filter: blur(12px); }
+.ph-inner { width: var(--d-wrap); margin-inline: auto; height: 76px; display: flex; align-items: center; gap: 28px; }
+.ph-wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 630; letter-spacing: -.05em; white-space: nowrap; }
+.ph-wordmark svg { width: 27px; height: 27px; }
+.ph-nav { display: flex; gap: 28px; margin-left: auto; font-size: 14px; }
+.ph-nav a { color: var(--d-muted); padding-block: 8px; }
+.ph-nav a:hover { color: var(--d-ink); }
+.ph-lang { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--d-line); border-radius: 6px; }
+.ph-lang a { min-width: 34px; min-height: 30px; display: grid; place-items: center; font-size: 12px; font-weight: 550; border-radius: 4px; color: var(--d-muted); }
+.ph-lang a[aria-current='page'] { background: var(--d-ink); color: var(--d-bg); }
+.ph-cta { display: inline-flex; align-items: center; gap: 12px; min-height: 42px; padding: 10px 16px; border-radius: 6px; background: var(--d-ink); color: var(--d-bg); font-size: 14px; font-weight: 560; white-space: nowrap; }
+.ph-cta svg { width: 17px; height: 17px; transition: transform .18s ease; }
+.ph-cta:hover svg { transform: translateX(3px); }
+.ph-menu { display: none; width: 44px; height: 44px; border: 1px solid var(--d-line); border-radius: 6px; background: transparent; color: var(--d-ink); place-items: center; }
+.ph-menu span { display: grid; gap: 6px; width: 18px; }
+.ph-menu i { display: block; height: 1.5px; background: currentColor; transition: transform .18s ease; }
+.ph-menu .is-open i:first-child { transform: translateY(3.75px) rotate(45deg); }
+.ph-menu .is-open i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.ph-mobile { display: none; }
+
+/* Footer structure */
+.pf { border-top: 1px solid var(--d-line); }
+.pf-inner { width: var(--d-wrap); margin-inline: auto; display: flex; justify-content: space-between; gap: 32px; padding-block: 48px 28px; }
+.pf-inner p { margin-top: 14px; color: var(--d-muted); font-size: 14px; max-width: 340px; }
+.pf nav { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; font-size: 14px; padding-top: 6px; }
+.pf nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pf-legal { width: var(--d-wrap); margin-inline: auto; padding-block: 18px 32px; border-top: 1px solid var(--d-line); color: var(--d-muted); font-size: 13px; }
+
+/* Shared helpers */
+.dx-illustrative { font-size: 13px; color: var(--d-muted); }
+.dx-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; padding: 14px 20px; border-radius: 6px; font-size: 15px; font-weight: 580; border: 1px solid transparent; white-space: nowrap; transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+.dx-btn svg { width: 19px; height: 19px; transition: transform .18s ease; }
+.dx-btn:hover svg { transform: translateX(3px); }
+.dx-link { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 550; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.dx-link svg { width: 17px; height: 17px; }
+
+@media (max-width: 1020px) {
+  .ph-nav { display: none; }
+  .ph-lang { margin-left: auto; }
+}
+@media (max-width: 700px) {
+  .dx { --d-wrap: calc(100% - 32px); font-size: 15px; }
+  .proto-review-bar { padding: 8px 16px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ph-inner { height: 66px; gap: 10px; }
+  .ph-wordmark { font-size: 19px; }
+  .ph-wordmark svg { width: 24px; height: 24px; }
+  .ph-cta { display: none; }
+  .ph-menu { display: grid; }
+  .ph-mobile:not([hidden]) { display: flex; flex-direction: column; width: var(--d-wrap); margin-inline: auto; padding-block: 6px 18px; border-top: 1px solid var(--d-line); }
+  .ph-mobile a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 16px; border-bottom: 1px solid var(--d-line); }
+  .ph-mobile .ph-mobile-cta { margin-top: 14px; border: 0; padding-inline: 16px; border-radius: 6px; background: var(--d-ink); color: var(--d-bg); font-weight: 580; }
+  .ph-mobile svg { width: 18px; height: 18px; }
+  .pf-inner { flex-direction: column; padding-block: 36px 22px; }
+  .dx-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dx *, .dx *::before, .dx *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

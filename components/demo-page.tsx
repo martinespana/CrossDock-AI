@@ -19,7 +19,7 @@ const copy = {
     operatorDetail: 'Experience in the field. Intelligence in the workflow.',
     formEyebrow: 'LET’S TALK LOGISTICS',
     formHeading: 'Book a demo',
-    formDescription: 'Choose an available date and time, then confirm your demo with our team.',
+    formDescription: 'A 30-minute session with our team on Google Meet. Choose a date and time, then confirm your demo.',
     calendarTitle: 'Book your CrossDock AI demo in Google Calendar',
     openCalendar: 'Open booking calendar',
     newTab: 'opens in a new tab',
@@ -34,15 +34,15 @@ const copy = {
     description: 'Conoce cómo CrossDock AI conecta el trabajo entre tus equipos, sistemas y aliados logísticos.',
     explore: 'LO QUE PODEMOS EXPLORAR JUNTOS',
     benefits: [
-      { title: 'Seguimiento de embarques', description: 'Conecta actualizaciones, conversaciones y próximos pasos.', icon: 'location' },
-      { title: 'Excepciones operativas', description: 'Dale contexto a lo que necesita la atención de tu equipo.', icon: 'alert' },
+      { title: 'Seguimiento de envíos', description: 'Conecta actualizaciones, conversaciones y próximos pasos.', icon: 'location' },
+      { title: 'Gestión de novedades', description: 'Dale contexto a lo que necesita la atención de tu equipo.', icon: 'alert' },
       { title: 'Documentos y cierre', description: 'Haz que los documentos avancen junto con la operación.', icon: 'file' },
     ],
     operator: 'Creado por operadores logísticos.',
     operatorDetail: 'Experiencia en el terreno. Inteligencia en cada flujo.',
     formEyebrow: 'HABLEMOS DE TU OPERACIÓN',
     formHeading: 'Agendar una demo',
-    formDescription: 'Elige una fecha y hora disponibles y confirma tu demo con nuestro equipo.',
+    formDescription: 'Una sesión de 30 minutos por Google Meet con nuestro equipo. Elige fecha y hora, y confirma tu demo.',
     calendarTitle: 'Agenda tu demo de CrossDock AI en Google Calendar',
     openCalendar: 'Abrir calendario de reservas',
     newTab: 'abre en una pestaña nueva',
@@ -53,14 +53,14 @@ const copy = {
   },
 };
 
-export function DemoPage({ locale = 'en' }: { locale?: Locale }) {
+export function DemoPage({ locale = 'en', homeHref, languagePaths }: { locale?: Locale; homeHref?: string; languagePaths?: { en: string; es: string } }) {
   const text = copy[locale];
   const bookingUrl = new URL(siteConfig.demoBookingUrl);
   bookingUrl.searchParams.set('hl', locale);
   const embedUrl = new URL(bookingUrl);
   embedUrl.searchParams.set('gv', 'true');
   return <>
-    <Header locale={locale} variant="demo" />
+    <Header locale={locale} variant="demo" homeHref={homeHref} languagePaths={languagePaths} />
     <main id="main" className="demo-page" aria-labelledby="demo-heading">
       <div className="demo-atmosphere" aria-hidden="true">
         <Mark className="demo-watermark" />
@@ -102,7 +102,7 @@ export function DemoPage({ locale = 'en' }: { locale?: Locale }) {
       <footer className="container demo-footer">
         <p>© {new Date().getFullYear()} CrossDock AI. {text.rights}</p>
         <nav aria-label={locale === 'es' ? 'Enlaces de la página' : 'Page links'}>
-          <a href={homePath(locale)}>{text.back}</a>
+          <a href={homeHref ?? homePath(locale)}>{text.back}</a>
           <a href={privacyPath(locale)}>{text.privacy}</a>
         </nav>
       </footer>

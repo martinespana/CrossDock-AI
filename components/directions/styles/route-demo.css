@@ -1,0 +1,31 @@
+/* Demo page in Direction B's indigo. Review route only; the production /demo/ keeps its own colors. */
+.demo-indigo { --accent: #f6d364; --accent-ink: #111932; --ink: #111932; --muted: #5e6780; }
+html body .demo-indigo .site-header.demo-header { background: #1c2a58; color: #f7f5ee; border-bottom-color: #3a4a7c; }
+.demo-indigo .site-header.demo-header .language-switch { border-color: #576892; color: #c1cbdf; }
+.demo-indigo .site-header.demo-header .language-switch a, .demo-indigo .site-header.demo-header .language-switch > span, .demo-indigo .site-header.demo-header .demo-back-link { color: #c1cbdf; }
+.demo-indigo .site-header.demo-header .language-switch a[aria-current='page'] { background: #f7f5ee; color: #1c2a58; }
+.demo-indigo .site-header.demo-header .language-switch a:not([aria-current]):hover { background: #2f3d67; color: #f7f5ee; }
+.demo-indigo .site-header.demo-header .demo-back-link:hover { color: #f7f5ee; }
+.demo-indigo .demo-page { background: #1c2a58; color: #f7f5ee; }
+.demo-indigo .demo-page .demo-atmosphere::before { background: radial-gradient(circle, rgba(87, 104, 146, .28), transparent 65%); }
+.demo-indigo .demo-page .demo-watermark { color: #24336a; }
+.demo-indigo .demo-page .demo-route-underlay { stroke: #576892; }
+.demo-indigo .demo-page .demo-route-art circle { fill: #1c2a58; }
+.demo-indigo .demo-page :is(.demo-eyebrow, .demo-description, .demo-benefits-label, .demo-benefits li p, .demo-operator p, .demo-operator span, .demo-footer) { color: #c1cbdf; }
+.demo-indigo .demo-page .demo-operator { border-top-color: #3a4a7c; }
+.demo-indigo .demo-page .demo-operator > svg { color: #c1cbdf; }
+.demo-indigo .demo-page .demo-benefit-icon { background: #2f3d67; border-color: #576892; }
+.demo-indigo .demo-page .demo-form-card { background: #ffffff; color: #111932; border-color: #ffffff; }
+.demo-indigo .demo-page :is(.demo-form-eyebrow, .demo-form-description) { color: #5e6780; }
+.demo-indigo .demo-page .demo-footer { border-top-color: #3a4a7c; }
+.demo-indigo .demo-page .demo-footer a:hover { color: #f7f5ee; }
+
+/* Legibility floor: the base demo styles go down to 7px at small widths. */
+.demo-indigo .site-header.demo-header .language-switch a { font-size: 12px; }
+.demo-indigo .site-header.demo-header .demo-back-link { font-size: 14px; }
+.demo-indigo .demo-page :is(.demo-eyebrow, .demo-benefits-label, .demo-form-eyebrow) { font-size: 12px; letter-spacing: .06em; }
+.demo-indigo .demo-page .demo-benefits h2 { font-size: 16px; }
+.demo-indigo .demo-page :is(.demo-benefits li p, .demo-operator p) { font-size: 14px; }
+.demo-indigo .demo-page :is(.demo-operator span, .demo-booking-note, .demo-footer) { font-size: 13px; }
+.demo-indigo .demo-page .demo-form-description { font-size: 15px; }
+html body .demo-indigo .demo-page .demo-booking-link { font-size: 14px; }
