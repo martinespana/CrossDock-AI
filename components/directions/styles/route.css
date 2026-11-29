@@ -321,46 +321,6 @@
 .rt-flow[data-live] .is-seen .rt-rate-bar i { width: 70%; }
 @keyframes rt-pop { to { opacity: 1; transform: none; } }
 
-/* Carlos, the driver: eyes follow the pointer, he blinks and waves, clicking gets a reply */
-.rt-carlos { margin-top: 32px; }
-.rt-carlos-hint { margin-top: 10px; color: var(--rt-on-demo-2); font-size: 14px; }
-.carlos { position: relative; display: block; width: min(260px, 100%); padding: 0; border: 0; border-radius: 26px; background: none; color: inherit; cursor: pointer; --ex: 0px; --ey: 0px; -webkit-tap-highlight-color: transparent; }
-.carlos:focus-visible { outline: 3px solid var(--rt-ink); outline-offset: 4px; }
-.carlos svg { display: block; width: 100%; height: auto; overflow: visible; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1); }
-.carlos:hover svg { transform: rotate(-1.5deg) scale(1.02); }
-.carlos:active svg { transform: scale(.97); }
-.carlos-frame { fill: var(--rt-ink); }
-.carlos-sky { fill: var(--rt-paper); }
-.carlos-clouds { fill: var(--rt-band); animation: carlos-drift 9s ease-in-out infinite alternate; }
-.carlos-dash { fill: var(--rt-surface); }
-.carlos-shirt { fill: var(--rt-surface); }
-.carlos-collar, .carlos-brow, .carlos-smile { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.carlos-collar { stroke: var(--rt-signal); stroke-width: 6; }
-.carlos-skin { fill: #d9a47a; }
-.carlos-cap { fill: var(--rt-signal); stroke: var(--rt-ink); stroke-width: 3; stroke-linejoin: round; }
-.carlos-cap-dot { fill: var(--rt-ink); }
-.carlos-white { fill: #ffffff; stroke: var(--rt-ink); stroke-width: 2.5; }
-.carlos-pupil { fill: var(--rt-ink); transform: translate(var(--ex), var(--ey)); transition: transform .12s ease-out; }
-.carlos-eye { transform-box: fill-box; transform-origin: center; animation: carlos-blink 5s infinite; }
-.carlos-eye + .carlos-eye { animation-delay: .02s; }
-.carlos-brow { stroke: var(--rt-ink); stroke-width: 4; }
-.carlos-smile { stroke: var(--rt-ink); stroke-width: 4; }
-.carlos-mouth-open { fill: var(--rt-ink); opacity: 0; }
-.carlos.is-talking .carlos-smile { opacity: 0; }
-.carlos.is-talking .carlos-mouth-open { opacity: 1; }
-.carlos-sleeve { fill: none; stroke: var(--rt-surface); stroke-width: 14; stroke-linecap: round; }
-.carlos-arm { transform-origin: 196px 170px; animation: carlos-wave 2.6s ease-in-out infinite; }
-.carlos.is-talking .carlos-arm, .carlos:hover .carlos-arm { animation-duration: .7s; }
-.carlos-bubble { position: absolute; left: 62%; bottom: 88%; max-width: 78%; padding: 9px 13px; border: 1px solid var(--rt-ink); border-radius: 12px 12px 12px 2px; background: #ffffff; color: var(--rt-ink); font-size: 14px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; text-align: left; box-shadow: 0 8px 18px -8px rgba(17, 25, 50, .4); transform-origin: 0 100%; animation: carlos-pop .35s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes carlos-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-@keyframes carlos-wave { 0%, 55%, 100% { transform: rotate(0); } 65% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } 85% { transform: rotate(-12deg); } 92% { transform: rotate(6deg); } }
-@keyframes carlos-drift { to { transform: translateX(22px); } }
-@keyframes carlos-pop { from { opacity: 0; transform: scale(.6) translateY(6px); } }
-@media (prefers-reduced-motion: reduce) {
-  .carlos-clouds, .carlos-eye, .carlos-arm, .carlos-bubble { animation: none !important; }
-  .carlos svg, .carlos-pupil { transition: none; }
-}
-
 .dx-route .pf { background: var(--rt-paper); }
 
 @media (max-width: 1100px) {
