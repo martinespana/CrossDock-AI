@@ -1,5 +1,6 @@
 import { Arrow, Icon, Mark } from '@/components/icons';
 import { demoPath, privacyPath, type Locale } from '@/lib/i18n';
+import { Carlos } from './carlos';
 import { PointerFigure, ScrollFlow } from './route-motion';
 import { ProtoFooter, ProtoHeader } from './proto-chrome';
 import './styles/proto-base.css';
@@ -82,7 +83,6 @@ const copy = {
       ],
       steps: ['Choose a lane', 'Record today’s baseline', 'Run it and review together', 'Decide with the numbers'],
       stepsLabel: 'How the pilot runs',
-      proof: 'No pilot results are published yet. The first ones will appear here once a client agrees to share them.',
       priceLabel: 'How it is priced',
       price: 'The pilot on one lane is free. Before it ends, we give you a clear price to continue, so there are no surprises. Your TMS, ERP and WMS stay in place.',
       cta: 'Start a free pilot',
@@ -117,6 +117,7 @@ const copy = {
       { title: 'Reported, marked as reported.', body: 'What a driver says is recorded as the driver’s report.' },
     ],
     book: 'Book a demo',
+    carlos: { label: 'Say hi to Carlos, the driver', hint: 'Say hi to Carlos.', lines: ['Got it!', 'No issues on my side.', 'Heading to Medellín.', 'Proof of delivery coming up.'] },
     demoTitle: ['Bring your', 'hardest route.'],
     demoBody: 'In 30 minutes we look at how that route is coordinated today and how it would run with CrossDock AI.',
     ticket: { from: 'From', fromValue: 'Your operation today', to: 'To', toValue: 'A demo built around your trips', length: 'Length', lengthValue: '30 min', where: 'Where', whereValue: 'Google Meet', when: 'When', whenValue: 'You choose in Google Calendar' },
@@ -232,6 +233,7 @@ const copy = {
       { title: 'Lo reportado, como reportado.', body: 'Lo que dice un conductor queda registrado como su reporte.' },
     ],
     book: 'Agendar una demo',
+    carlos: { label: 'Saluda a Carlos, el conductor', hint: 'Saluda a Carlos.', lines: ['¡Recibido!', 'Sin novedad por acá.', 'Voy rumbo a Medellín.', 'Ya les mando el cumplido.'] },
     demoTitle: ['Trae tu ruta', 'más difícil.'],
     demoBody: 'En 30 minutos revisamos cómo se coordina hoy esa ruta y cómo funcionaría con CrossDock AI.',
     ticket: { from: 'Origen', fromValue: 'Tu operación hoy', to: 'Destino', toValue: 'Una demo enfocada en tus viajes', length: 'Duración', lengthValue: '30 min', where: 'Lugar', whereValue: 'Google Meet', when: 'Cuándo', whenValue: 'Eliges en Google Calendar' },
@@ -443,7 +445,6 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
             <ul className="rt-audiences rt-measures">
               {t.pilot.measures.map(measure => <li key={measure.title}><h4>{measure.title}</h4><p>{measure.body}</p></li>)}
             </ul>
-            <p className="rt-proof">{t.pilot.proof}</p>
             <div className="rt-pilot-grid">
               <div>
                 <h3 className="rt-subhead">{t.pilot.stepsLabel}</h3>
@@ -509,6 +510,10 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
               <h2 id="rt-demo-title">{t.demoTitle[0]}<br />{t.demoTitle[1]}</h2>
               <p className="rt-demo-body">{t.demoBody}</p>
               <p className="rt-contact">{t.contact} <a href="mailto:martin@cross-dock.ai">martin@cross-dock.ai</a></p>
+              <div className="rt-carlos">
+                <Carlos label={t.carlos.label} lines={t.carlos.lines} />
+                <p className="rt-carlos-hint">{t.carlos.hint}</p>
+              </div>
             </div>
             <div className="rt-ticket">
               <div className="rt-ticket-main">
