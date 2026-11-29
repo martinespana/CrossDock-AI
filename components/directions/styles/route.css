@@ -288,6 +288,25 @@
 .rt-ticket-stub svg { width: 34px; height: 34px; }
 .rt-ticket-stub span { writing-mode: vertical-rl; font-size: 15px; font-weight: 650; letter-spacing: -.03em; }
 
+/* Free pilot: what is measured, how it runs and how it is priced. No results are claimed until a client agrees to share them. */
+.rt-pilot, .rt-trust { padding-block: 104px; }
+.rt-section-lead { margin-top: 20px; max-width: 54ch; font-size: 19px; line-height: 1.55; letter-spacing: -.015em; color: var(--rt-muted); }
+.dx-route .rt-subhead { margin-top: 56px; font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--rt-faint); }
+.rt-measures { margin-top: 20px; }
+.dx-route .rt-measures h4 { font-size: 21px; line-height: 1.2; font-weight: 650; letter-spacing: -.03em; }
+.rt-proof { margin-top: 20px; padding: 14px 18px; max-width: 64ch; border-left: 4px solid var(--rt-signal); background: var(--rt-soft); color: var(--rt-ink); font-size: 15px; line-height: 1.5; font-weight: 550; }
+.rt-pilot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.rt-pilot-steps { display: grid; gap: 12px; margin-top: 20px; counter-reset: step; }
+.rt-pilot-steps li { display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 620; letter-spacing: -.02em; counter-increment: step; }
+.rt-pilot-steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--rt-signal); color: var(--rt-on-signal); border: 2px solid var(--rt-ink); font-size: 15px; font-weight: 720; font-variant-numeric: tabular-nums; }
+.rt-price { margin-top: 20px; max-width: 46ch; color: var(--rt-muted); font-size: 17px; line-height: 1.6; }
+.rt-pilot .rt-actions { margin-top: 28px; }
+.rt-cta-note { color: var(--rt-faint); font-size: 14px; line-height: 1.4; max-width: 28ch; }
+.rt-trust { background: var(--rt-paper); }
+.rt-trust-items { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.dx-route .rt-trust-items h3 { margin-top: 0; }
+.rt-trust-link { margin-top: 32px; }
+
 .dx-route .pf { background: var(--rt-paper); }
 
 @media (max-width: 1100px) {
@@ -299,7 +318,8 @@
   .rt-chain li:not(:last-child)::after { width: 18px; }
   .rt-stop-row { grid-template-columns: 58px minmax(0, 1fr); }
   .rt-stop-row .rt-card { grid-column: 2; max-width: 520px; }
-  .rt-road-inner, .rt-demo-inner { grid-template-columns: 1fr; gap: 48px; }
+  .rt-road-inner, .rt-demo-inner, .rt-pilot-grid { grid-template-columns: 1fr; gap: 48px; }
+  .rt-trust-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .rt-hero-inner { padding-block: 44px 40px; gap: 36px; }
@@ -334,7 +354,9 @@
   .rt-stop-row { grid-template-columns: 42px minmax(0, 1fr); gap: 18px; padding-block: 28px; }
   .rt-stop-marker { width: 42px; height: 42px; font-size: 16px; border-width: 2.5px; }
   .rt-stop-row .rt-card { grid-column: 1 / -1; }
-  .rt-for, .rt-road, .rt-demo { padding-block: 72px; }
+  .rt-for, .rt-road, .rt-demo, .rt-pilot, .rt-trust { padding-block: 72px; }
+  .rt-trust-items { grid-template-columns: 1fr; }
+  .dx-route .rt-subhead { margin-top: 40px; }
   .rt-audiences { grid-template-columns: 1fr; margin-top: 36px; }
   .rt-ticket { grid-template-columns: 1fr; box-shadow: 6px 6px 0 var(--rt-ink); }
   .rt-ticket-main { padding: 24px; border-right: 0; border-bottom: 2px dashed var(--rt-ink); }
