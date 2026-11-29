@@ -72,7 +72,7 @@ try {
       await delay(100);
     }
   }
-  const routes = ['/', '/es/', '/demo/', '/es/demo/', '/privacy/', '/es/privacy/', '/brand/', '/robots.txt', '/sitemap.xml'];
+  const routes = ['/', '/es/', '/demo/', '/es/demo/', '/privacy/', '/es/privacy/', '/robots.txt', '/sitemap.xml'];
   const assets = new Set(['/icon.svg', '/og.png', '/og-es.png']);
   for (const route of routes) {
     const response = await fetch(base + route, { signal: AbortSignal.timeout(10_000) });

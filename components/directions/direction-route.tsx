@@ -110,6 +110,17 @@ const copy = {
       { title: 'Your systems stay.', body: 'CrossDock works on top of your TMS, ERP and WMS.' },
       { title: 'Reported, marked as reported.', body: 'What a driver says is recorded as the driver’s report.' },
     ],
+    faq: {
+      title: ['Frequently asked', 'questions.'],
+      items: [
+        { q: 'Which TMS, ERP and GPS providers does it connect with?', a: 'Today we track with Satrack, through its official API or with your portal user if the vehicle has no profile. Trips are registered on the platform or imported from Excel, and the approved proof of delivery reaches you ready to record in your TMS. Use another TMS, ERP or GPS provider? We build the connection with you. We adapt to the way your operation already works, not the other way around.' },
+        { q: 'Do I need the driver’s authorization?', a: 'Yes. To track the vehicle and to write to or call the driver, the driver must have authorized it. Without that authorization we do not contact them.' },
+        { q: 'What happens if the driver does not answer?', a: 'If an automated call goes unanswered, we call again after 10 minutes. If they still do not answer, we alert the coordinator on WhatsApp. Meanwhile, GPS keeps watching the trip. For a critical event (accident, possible theft) that nobody handles within 5 minutes, we call the company’s alert phone.' },
+        { q: 'How long does it take to start?', a: 'We only need to sign a non-disclosure agreement (NDA), have access to your vehicles in your satellite provider and have your drivers’ authorization.' },
+        { q: 'How is an unreadable proof of delivery handled?', a: 'OCR reads the photo and proposes the data, but a person always approves it. If the photo is no good, it is rejected with a reason and the driver receives a WhatsApp request for a new document. If a delivery still has no photo, we alert the coordinator at 6 hours and again at 24 hours, and that second alert also reaches the driver.' },
+        { q: 'Does it integrate with the RNDC?', a: 'Not yet. We do not transmit to the RNDC today; you report with the proof of delivery we hand you. If it is a priority for you, we build it with you.' },
+      ],
+    },
     book: 'Book a demo',
     demoTitle: ['Bring your', 'hardest route.'],
     demoBody: 'In 30 minutes we look at how that route is coordinated today and how it would run with CrossDock AI.',
@@ -220,6 +231,17 @@ const copy = {
       { title: 'Tus sistemas se quedan.', body: 'CrossDock trabaja sobre tu TMS, ERP y WMS.' },
       { title: 'Lo reportado, como reportado.', body: 'Lo que dice un conductor queda registrado como su reporte.' },
     ],
+    faq: {
+      title: ['Preguntas', 'frecuentes.'],
+      items: [
+        { q: '¿Con qué TMS, ERP y proveedores GPS se conecta?', a: 'Hoy rastreamos con Satrack, por su API oficial o con el usuario del portal si el vehículo no tiene perfil. Los viajes se registran en la plataforma o se importan desde Excel, y el cumplido aprobado te llega listo para registrarlo en tu TMS. ¿Usas otro TMS, ERP o proveedor GPS? Construimos la conexión contigo. Nos adaptamos a la forma en que ya trabaja tu operación, no al revés.' },
+        { q: '¿Necesito autorización del conductor?', a: 'Sí. Para seguir el vehículo y para escribirle o llamar al conductor, el conductor tiene que haberlo autorizado. Sin esa autorización no lo contactamos.' },
+        { q: '¿Qué pasa si el conductor no contesta?', a: 'Si no contesta una llamada automática, volvemos a llamar a los 10 minutos. Si tampoco contesta, avisamos al coordinador por WhatsApp. Mientras tanto, el GPS sigue vigilando el viaje. Ante una novedad crítica (accidente, posible hurto) que nadie atiende en 5 minutos, llamamos al celular de avisos de la empresa.' },
+        { q: '¿Cuánto tarda empezar?', a: 'Solo necesitamos firmar un acuerdo de confidencialidad (NDA), tener acceso a tus vehículos en tu satelital y contar con la autorización de tus conductores.' },
+        { q: '¿Cómo se maneja un cumplido ilegible?', a: 'El OCR lee la foto y propone los datos, pero siempre los aprueba una persona. Si la foto no sirve, se rechaza con un motivo y el conductor recibe por WhatsApp la solicitud de un nuevo soporte. Si una entrega sigue sin foto, avisamos al coordinador a las 6 horas y otra vez a las 24 horas, y ese segundo aviso también le llega al conductor.' },
+        { q: '¿Se integra con el RNDC?', a: 'Todavía no transmitimos al RNDC; hoy reportas con el cumplido que te entregamos. Si para ti es prioridad, lo construimos contigo.' },
+      ],
+    },
     book: 'Agendar una demo',
     demoTitle: ['Trae tu ruta', 'más difícil.'],
     demoBody: 'En 30 minutos revisamos cómo se coordina hoy esa ruta y cómo funcionaría con CrossDock AI.',
@@ -469,6 +491,15 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
               {t.trust.items.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}
             </ul>
             <p className="rt-trust-link"><a className="dx-link" href={privacyPath(locale)}>{t.trust.privacy}<Arrow /></a></p>
+          </div>
+        </section>
+
+        <section className="rt-faq" id="faq" aria-labelledby="rt-faq-title">
+          <div className="dx-wrap rt-faq-inner">
+            <h2 id="rt-faq-title">{t.faq.title[0]}<br /><span>{t.faq.title[1]}</span></h2>
+            <div className="rt-faq-list">
+              {t.faq.items.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
+            </div>
           </div>
         </section>
 
