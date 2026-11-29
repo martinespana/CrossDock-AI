@@ -1,5 +1,6 @@
 import { Arrow, Icon, Mark } from '@/components/icons';
 import { demoPath, privacyPath, type Locale } from '@/lib/i18n';
+import { PointerFigure, ScrollFlow } from './route-motion';
 import { ProtoFooter, ProtoHeader } from './proto-chrome';
 import './styles/proto-base.css';
 import './styles/route.css';
@@ -248,7 +249,7 @@ const STOP_LABELS = [{ x: 70, y: 62, textAnchor: 'middle' }, { x: 352, y: 282, t
 
 function HeroMap({ t }: { t: Copy }) {
   return (
-    <figure className="rt-map" role="img" aria-label={t.mapLabel}>
+    <PointerFigure className="rt-map" label={t.mapLabel}>
       <svg viewBox="0 0 760 560" fill="none" aria-hidden="true">
         <defs>
           <pattern id="rt-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" className="rt-grid-line" /></pattern>
@@ -279,7 +280,7 @@ function HeroMap({ t }: { t: Copy }) {
           </li>
         ))}
       </ol>
-    </figure>
+    </PointerFigure>
   );
 }
 
@@ -399,7 +400,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
           <div className="dx-wrap">
             <p className="rt-kicker">{t.tripLabel}</p>
             <h2 id="rt-trip-title">{t.tripTitle[0]}<br /><span>{t.tripTitle[1]}</span></h2>
-            <div className="rt-flow">
+            <ScrollFlow className="rt-flow">
               {[t.before, t.road].map((stage, index) => {
                 const first = index ? roadStart : 1;
                 return (
@@ -411,7 +412,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
                   </div>
                 );
               })}
-            </div>
+            </ScrollFlow>
           </div>
         </section>
 
@@ -421,7 +422,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
             <h2 id="rt-after-title">{t.after.title}</h2>
             <p className="rt-after-lead">{t.after.lead}</p>
             <ol className="rt-chain">{t.after.chain.map(step => <li key={step}>{step}</li>)}</ol>
-            <div className="rt-flow">
+            <ScrollFlow className="rt-flow">
               <ol className="rt-stops" start={afterStart}>
                 {t.after.stops.map((stop, i) => <StopRow key={stop.name} stop={stop} n={afterStart + i} t={t} Title="h3" />)}
                 <li className="rt-stop-row rt-stop-end">
@@ -429,7 +430,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
                   <div className="rt-stop-copy"><h3>{t.decide}</h3><p>{t.decideBody}</p></div>
                 </li>
               </ol>
-            </div>
+            </ScrollFlow>
           </div>
         </section>
 
