@@ -294,7 +294,7 @@
 .dx-route .rt-subhead { margin-top: 56px; font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--rt-faint); }
 .rt-measures { margin-top: 20px; }
 .dx-route .rt-measures h4 { font-size: 21px; line-height: 1.2; font-weight: 650; letter-spacing: -.03em; }
-.rt-proof { margin-top: 20px; padding: 14px 18px; max-width: 64ch; border-left: 4px solid var(--rt-signal); background: var(--rt-soft); color: var(--rt-ink); font-size: 15px; line-height: 1.5; font-weight: 550; }
+.rt-proof { margin-top: 20px; padding: 14px 18px; max-width: 64ch; border: 1.5px solid var(--rt-ink); border-radius: 10px; background: var(--rt-soft); color: var(--rt-ink); font-size: 15px; line-height: 1.5; font-weight: 550; }
 .rt-pilot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 .rt-pilot-steps { display: grid; gap: 12px; margin-top: 20px; counter-reset: step; }
 .rt-pilot-steps li { display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 620; letter-spacing: -.02em; counter-increment: step; }
