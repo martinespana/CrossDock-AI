@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(project, 'out');
-const pages = ['index.html', 'es/index.html', 'demo/index.html', 'es/demo/index.html', 'privacy/index.html', 'es/privacy/index.html', 'brand/index.html'];
+const pages = ['index.html', 'es/index.html', 'demo/index.html', 'es/demo/index.html', 'privacy/index.html', 'es/privacy/index.html'];
 const assets = new Set();
 
 async function buildDiagnostics() {

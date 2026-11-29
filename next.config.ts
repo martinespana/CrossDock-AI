@@ -14,5 +14,6 @@ const config: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: { unoptimized: true },
+  experimental: { agentUpgrade: 'security' },
 };
 export default config;

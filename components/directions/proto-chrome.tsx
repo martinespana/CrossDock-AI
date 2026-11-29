@@ -1,4 +1,5 @@
 import { Mark } from '@/components/icons';
+import { siteConfig } from '@/lib/config';
 import { demoPath, homePath, privacyPath, type Locale } from '@/lib/i18n';
 import { chromeCopy } from './shared';
 
@@ -16,6 +17,7 @@ export function ProtoFooter({ locale, tagline, demoHref = demoPath(locale) }: { 
         </div>
         <nav aria-label={locale === 'es' ? 'Pie de página' : 'Footer'}>
           <a href={demoHref}>{t.demo}</a>
+          <a href={siteConfig.appUrl}>{t.login}</a>
           <a href="mailto:martin@cross-dock.ai">martin@cross-dock.ai</a>
           <a href={privacyPath(locale)}>{t.privacy}</a>
         </nav>

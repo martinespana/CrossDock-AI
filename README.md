@@ -99,13 +99,12 @@ La validación del navegador y el campo trampa antispam son ayudas de interfaz. 
 - Página dedicada de demo en ambos idiomas y calendario de reservas: `components/demo-page.tsx`; composición en `app/demo.css`.
 - Datos de configuración: `lib/config.ts`.
 - Borrador editable de privacidad en ambos idiomas: `components/privacy-content.tsx`.
-- Paletas provisionales: `lib/palettes.ts` y tokens en `app/globals.css`.
 
 Los diagramas muestran flujos ilustrativos con datos de ejemplo. Las demos se enfocan en la operación de cada cliente. El contenido presenta una compañía operativa con experiencia logística, sin inventar años de trayectoria, clientes, resultados ni certificaciones.
 
 ## Privacidad y pendientes de lanzamiento
 
-La página `/privacy/` es un borrador explícito, excluido de indexación. Debe completarse y revisarse antes de habilitar la recepción de datos: responsable legal, contacto de privacidad, jurisdicción, plazos de conservación, proveedores, lugar de tratamiento y derechos aplicables.
+Las páginas `/privacy/` y `/es/privacy/` contienen la política de privacidad (Ley 1581 de 2012 y Decreto 1377 de 2013) y siguen excluidas de indexación. Pendiente de confirmar: la ciudad del responsable en el contacto y una revisión legal.
 
 Esta versión no incorpora analítica, publicidad ni almacenamiento de leads en el navegador. Un servicio de hosting o un receptor futuro puede generar sus propios registros técnicos; sus prácticas deben incluirse en la política final. No hay un perfil de LinkedIn confirmado ni se ha simulado uno.
 
@@ -128,7 +127,7 @@ Antes de aprobar una versión, revisar:
 1. Honestidad: los ejemplos se reconocen como ilustrativos y no hay métricas, clientes, testimonios, certificaciones ni integraciones inventadas.
 2. Formulario: no anuncia éxito sin confirmación real del servicio; los errores preservan los campos y el estado es anunciado a tecnologías de asistencia.
 3. Accesibilidad: navegación por teclado, foco visible, enlace para saltar al contenido, etiquetas de campos, menú móvil y contraste del acento.
-4. Privacidad: sin endpoint durante esta preview; aviso de borrador visible y enlace de LinkedIn pendiente hasta su confirmación.
+4. Privacidad: sin endpoint durante esta preview; enlace de LinkedIn pendiente hasta su confirmación.
 5. Responsive: leer y navegar el sitio, usar el flujo conceptual y completar los campos en móvil y escritorio, sin desbordamientos horizontales ni contenido recortado.
 
 La revisión visual y funcional de la preview local es la que confirma estos puntos; esta lista no equivale a una auditoría de accesibilidad o a una validación legal.
@@ -139,20 +138,16 @@ La revisión visual y funcional de la preview local es la que confirma estos pun
 - Inglés: http://127.0.0.1:3000/
 - Español: http://127.0.0.1:3000/es/
 - Demo: http://127.0.0.1:3000/demo/ y http://127.0.0.1:3000/es/demo/
-- Comparar las cinco paletas: http://127.0.0.1:3000/brand/
-- Privacidad: /privacy/ y /es/privacy/. Ambos son borradores fuera de indexación.
+- Privacidad: /privacy/ y /es/privacy/ (política según la Ley 1581 de 2012, fuera de indexación).
 
-El selector EN/ES conserva la página equivalente, la sección y la selección de paleta. Cada versión se genera con su atributo `lang`, metadatos, canonical y enlaces de idioma alternativo. Los textos de validación del formulario también están traducidos.
+El selector EN/ES conserva la página equivalente, la sección. Cada versión se genera con su atributo `lang`, metadatos, canonical y enlaces de idioma alternativo. Los textos de validación del formulario también están traducidos.
 
-Las paletas son propuestas para revisar, no una identidad aprobada. La opción inicial sigue siendo lima. Cobalto es la recomendación para comparar primero; petróleo y naranja son alternativas. El parámetro `?palette=cobalt` (también `petrol`, `lime` u `orange`) aplica la selección. La elección se guarda únicamente en `sessionStorage` y no se transmite. La página /brand/ es una herramienta de revisión marcada noindex. No se publica nada por visitarla.
 
 La vista local estática sirve la carpeta `out/`. Para reflejar cambios allí, ejecuta `pnpm run build:static`; `pnpm dev` ofrece recarga durante el desarrollo. La versión de servidor se prueba con `pnpm run build` y `pnpm start`.
 
 ## Revisión con socios: amarillo y dirección Routing
 
-La quinta paleta es amarillo #F4D83A con carbón #191B1A y base #F8F7F2. Es una propuesta para aproximarse a las marcas existentes, no una equivalencia con sus colores oficiales. Texto carbón sobre el amarillo tiene contraste aproximado 12.14:1.
 
-La nueva dirección visual se activa con `?palette=yellow&direction=kinetic`. La dirección inicial se conserva con `direction=classic`. En /brand/ pueden compararse ambos estilos y las cinco paletas; cambiar entre EN/ES conserva las elecciones. El estilo se implementa en `app/kinetic.css`, separado de la composición original.
 
 El exportador `scripts/create-review.mjs` se ejecuta con `pnpm run review` después de `pnpm run build:static`. Convierte las páginas estáticas en un único HTML autocontenido para revisión offline, con CSS y fuente incrustados. El paquete para socios está en outputs. Cada revisor puede copiar su opinión y compartirla por su cuenta; no hay un backend de votos ni un envío automático de mensajes.
 

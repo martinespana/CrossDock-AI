@@ -29,3 +29,4 @@ html body .demo-indigo .site-header.demo-header { background: #1c2a58; color: #f
 .demo-indigo .demo-page :is(.demo-operator span, .demo-booking-note, .demo-footer) { font-size: 13px; }
 .demo-indigo .demo-page .demo-form-description { font-size: 15px; }
 html body .demo-indigo .demo-page .demo-booking-link { font-size: 14px; }
+.demo-indigo .site-header.demo-header .header-login { color: #f7f5ee; }

@@ -1,5 +1,6 @@
 import { Arrow, Icon, Mark } from '@/components/icons';
-import { demoPath, type Locale } from '@/lib/i18n';
+import { demoPath, privacyPath, type Locale } from '@/lib/i18n';
+import { ScrollFlow } from './route-motion';
 import { ProtoFooter, ProtoHeader } from './proto-chrome';
 import './styles/proto-base.css';
 import './styles/route.css';
@@ -8,10 +9,10 @@ import './styles/route-tones.css';
 /* Direction B: one trip is the narrative thread, in three stages from loading appointment to invoice. */
 const copy = {
   en: {
-    nav: [{ href: '#trip', label: 'The trip' }, { href: '#stage-after', label: 'Delivered to paid' }, { href: '#for-who', label: 'Who it is for' }, { href: '#road', label: 'Why CrossDock' }],
+    nav: [{ href: '#trip', label: 'The trip' }, { href: '#pilot', label: 'Free pilot' }, { href: '#trust', label: 'Security' }, { href: '#road', label: 'Why CrossDock' }],
     title: ['Booked', 'to paid.'],
     lead: 'CrossDock AI reminds the driver of the loading appointment, follows the trip by satellite GPS, WhatsApp and calls, reads the proof of delivery and can leave the trip invoiced and closed in your system.',
-    primary: 'Book a demo',
+    primary: 'Start a free pilot',
     secondary: 'Follow the trip',
     mapLabel: 'Trip from Dallas to San Antonio: the driver is reminded of the loading appointment, a satellite check confirms a current GPS position near Austin, and after delivery the proof of delivery is read.',
     stopsMap: ['Dallas', 'Austin', 'San Antonio'],
@@ -26,7 +27,6 @@ const copy = {
     stagesLabel: 'The three stages of the trip',
     stageWord: 'Stage',
     tms: 'On top of your TMS, ERP and WMS, without replacing them.',
-    tripLabel: 'The trip',
     tripTitle: ['Seven moments where coordination', 'usually breaks. Covered.'],
     before: {
       id: 'stage-before',
@@ -69,14 +69,39 @@ const copy = {
     log: [['8:00 AM', 'WhatsApp', 'Instructions answered'], ['11:15 AM', 'Satellite', 'Current GPS'], ['12:10 PM', 'Call', 'No issues reported'], ['12:52 PM', 'Delivery', 'Proof of delivery received'], ['1:10 PM', 'Review', 'Proof of delivery approved'], ['1:11 PM', 'Invoice', 'Invoice issued'], ['1:12 PM', 'Close', 'Trip closed in your system']],
     decide: 'Your team decides.',
     decideBody: 'Agents resolve what they can. People review what matters.',
-    forLabel: 'Who it is for',
+    pilot: {
+      title: ['Prove it on', 'one lane first.'],
+      body: 'Pick one lane you already run. CrossDock works it alongside your team, and we compare it against your own numbers before you decide anything.',
+      measuresLabel: 'What we measure',
+      measures: [
+        { title: 'Coordination hours per trip', body: 'The time your team spends chasing positions, calls and messages, before and during the pilot.' },
+        { title: 'Days from delivery to invoice', body: 'How long the proof of delivery takes to be reviewed and the trip to be invoiced and closed.' },
+        { title: 'Exceptions resolved without intervention', body: 'The share the agent resolves on its own, compared with the 70% it can resolve.' },
+      ],
+      steps: ['Choose a lane', 'Record today’s baseline', 'Run it and review together', 'Decide with the numbers'],
+      stepsLabel: 'How the pilot runs',
+      priceLabel: 'How it is priced',
+      price: 'The pilot on one lane is free. Before it ends, we give you a clear price to continue, so there are no surprises. Your TMS, ERP and WMS stay in place.',
+      cta: 'Start a free pilot',
+      ctaNote: 'We start with a 30-minute call to choose the lane.',
+    },
+    trust: {
+      title: ['Drivers consent.', 'You stay in control.'],
+      body: 'Questions operations teams ask first, answered plainly. No certifications are claimed here.',
+      items: [
+        { title: 'Driver consent first', body: 'Drivers are informed and agree before CrossDock writes to or calls them on your behalf.' },
+        { title: 'Location from your own provider', body: 'Positions come from the satellite GPS provider your fleet already uses. CrossDock does not install tracking on drivers’ phones.' },
+        { title: 'People decide', body: 'The agent prepares and your team reviews where it matters. What a driver says stays recorded as the driver’s report.' },
+        { title: 'One record, your data', body: 'Positions, messages, calls and proof of delivery sit in one record for the trip. Your trip data is used to run your operation, not sold.' },
+      ],
+      privacy: 'Read the privacy policy',
+    },
     forTitle: ['Built for operations', 'that live on the road.'],
     audiences: [
       { title: 'Carriers and freight operators', body: 'Follow every vehicle and driver without filling the day with calls, and close trips so you can bill and pay sooner.' },
       { title: 'Shipper logistics teams', body: 'Know how each load is going, give customers answers with context and get every proof of delivery ready to review.' },
       { title: 'E-commerce fulfillment', body: 'Coordinate dispatches, exceptions and proofs of delivery across partners.' },
     ],
-    roadLabel: 'Why CrossDock',
     roadTitle: ['We know what happens', 'on the road.'],
     roadBody: 'Our founders have run freight transportation and e-commerce fulfillment businesses in Colombia. CrossDock AI comes from that day-to-day: the missing updates, the document handoffs and the exceptions that do not wait.',
     tags: ['Freight transportation', 'E-commerce fulfillment', 'Colombia'],
@@ -85,6 +110,18 @@ const copy = {
       { title: 'Your systems stay.', body: 'CrossDock works on top of your TMS, ERP and WMS.' },
       { title: 'Reported, marked as reported.', body: 'What a driver says is recorded as the driver’s report.' },
     ],
+    faq: {
+      title: ['Frequently asked', 'questions.'],
+      items: [
+        { q: 'Which TMS, ERP and GPS providers does it connect with?', a: 'Today we track with Satrack, through its official API or with your portal user if the vehicle has no profile. Trips are registered on the platform or imported from Excel, and the approved proof of delivery reaches you ready to record in your TMS. Use another TMS, ERP or GPS provider? We build the connection with you. We adapt to the way your operation already works, not the other way around.' },
+        { q: 'Do I need the driver’s authorization?', a: 'Yes. To track the vehicle and to write to or call the driver, the driver must have authorized it. Without that authorization we do not contact them.' },
+        { q: 'What happens if the driver does not answer?', a: 'If an automated call goes unanswered, we call again after 10 minutes. If they still do not answer, we alert the coordinator on WhatsApp. Meanwhile, GPS keeps watching the trip. For a critical event (accident, possible theft) that nobody handles within 5 minutes, we call the company’s alert phone.' },
+        { q: 'How long does it take to start?', a: 'We only need to sign a non-disclosure agreement (NDA), have access to your vehicles in your satellite provider and have your drivers’ authorization.' },
+        { q: 'How is an unreadable proof of delivery handled?', a: 'OCR reads the photo and proposes the data, but a person always approves it. If the photo is no good, it is rejected with a reason and the driver receives a WhatsApp request for a new document. If a delivery still has no photo, we alert the coordinator at 6 hours and again at 24 hours, and that second alert also reaches the driver.' },
+        { q: 'Does it integrate with the RNDC?', a: 'Not yet. We do not transmit to the RNDC today; you report with the proof of delivery we hand you. If it is a priority for you, we build it with you.' },
+      ],
+    },
+    book: 'Book a demo',
     demoTitle: ['Bring your', 'hardest route.'],
     demoBody: 'In 30 minutes we look at how that route is coordinated today and how it would run with CrossDock AI.',
     ticket: { from: 'From', fromValue: 'Your operation today', to: 'To', toValue: 'A demo built around your trips', length: 'Length', lengthValue: '30 min', where: 'Where', whereValue: 'Google Meet', when: 'When', whenValue: 'You choose in Google Calendar' },
@@ -92,25 +129,24 @@ const copy = {
     footer: 'Every trip, followed through. Built by logistics operators.',
   },
   es: {
-    nav: [{ href: '#trip', label: 'El recorrido' }, { href: '#stage-after', label: 'Cumplido y cobro' }, { href: '#for-who', label: 'Para quién es' }, { href: '#road', label: 'Por qué CrossDock' }],
+    nav: [{ href: '#trip', label: 'El recorrido' }, { href: '#pilot', label: 'Piloto gratis' }, { href: '#trust', label: 'Seguridad' }, { href: '#road', label: 'Por qué CrossDock' }],
     title: ['Del cargue', 'al cobro.'],
     lead: 'CrossDock AI le recuerda la cita de cargue al conductor, sigue el viaje por satelital, WhatsApp y llamadas, lee los cumplidos y puede dejar el viaje facturado y cerrado en tu sistema.',
-    primary: 'Agendar una demo',
+    primary: 'Empezar un piloto gratis',
     secondary: 'Sigue el recorrido',
-    mapLabel: 'Viaje de Bogotá a Buenaventura: se le recuerda la cita de cargue al conductor, una consulta satelital confirma el GPS vigente cerca de Armenia y, después de la entrega, se lee el cumplido.',
-    stopsMap: ['Bogotá', 'Armenia', 'Buenaventura'],
-    route: 'Bogotá → Buenaventura',
+    mapLabel: 'Viaje de Bogotá a Medellín: se le recuerda la cita de cargue al conductor, una consulta satelital confirma el GPS vigente cerca de Honda y, después de la entrega, se lee el cumplido.',
+    stopsMap: ['Bogotá', 'Honda', 'Medellín'],
+    route: 'Bogotá → Medellín',
     chatTimes: ['05:30', '05:31'],
-    lastCheck: '13:15',
+    lastCheck: '09:15',
     events: [
       { time: '04:30', icon: 'clock', title: 'Cita de cargue', body: 'Recordatorio enviado al conductor' },
-      { time: '13:15', icon: 'signal', title: 'Consulta satelital', body: 'GPS vigente' },
-      { time: '19:04', icon: 'file', title: 'Cumplido leído', body: 'Listo para revisión y cierre' },
+      { time: '09:15', icon: 'signal', title: 'Consulta satelital', body: 'GPS vigente' },
+      { time: '14:54', icon: 'file', title: 'Cumplido leído', body: 'Listo para revisión y cierre' },
     ],
     stagesLabel: 'Las tres etapas del viaje',
     stageWord: 'Etapa',
     tms: 'Sobre tu TMS, ERP y WMS, sin reemplazarlos.',
-    tripLabel: 'El recorrido',
     tripTitle: ['Siete momentos donde la coordinación', 'suele romperse. Cubiertos.'],
     before: {
       id: 'stage-before',
@@ -144,23 +180,49 @@ const copy = {
       ],
     },
     appt: { title: 'Cita de cargue', time: '05:00', place: 'Bogotá', steps: ['Cita asignada por la transportadora', 'Recordatorio enviado al conductor', 'Seguimiento hasta el cargue'] },
-    chat: { out: 'Hola, Carlos. Tu viaje Bogotá → Buenaventura ya inició. Recuerda las indicaciones de descargue.', in: 'Recibido. Sigo hacia Buenaventura, sin novedades.' },
+    chat: { out: 'Hola, Carlos. Tu viaje Bogotá → Medellín ya inició. Recuerda las indicaciones de descargue.', in: 'Recibido. Sigo hacia Medellín, sin novedades.' },
     gps: { title: 'Consulta satelital', every: 'Cada 15 min', last: 'Último control', ok: 'GPS vigente' },
     exception: { title: 'Novedades', rate: 'las puede resolver el agente directamente', next: 'Cita de descargue movida: aviso al cliente listo para revisión', tag: 'Revisar' },
     call: { title: 'Agente de voz', status: 'Estado reportado', statusValue: 'Sin novedad', eta: 'Llegada reportada', etaValue: 'En 40 min' },
-    pod: { title: 'Cumplido leído', tag: 'Revisar', fields: [['Soporte', 'Cumplido'], ['Remesa', 'RM-4821'], ['Destino', 'Buenaventura'], ['Recibido', '8 nov · 19:02'], ['Peso', '32.400 kg']] },
+    pod: { title: 'Cumplido leído', tag: 'Revisar', fields: [['Soporte', 'Cumplido'], ['Remesa', 'RM-4821'], ['Destino', 'Medellín'], ['Recibido', '8 nov · 14:52'], ['Peso', '32.400 kg']] },
     closed: 'Cerrado',
-    log: [['05:30', 'WhatsApp', 'Indicaciones respondidas'], ['13:15', 'Satelital', 'GPS vigente'], ['18:20', 'Llamada', 'Sin novedad reportada'], ['19:02', 'Entrega', 'Cumplido recibido'], ['19:20', 'Revisión', 'Cumplido aprobado'], ['19:21', 'Factura', 'Factura emitida'], ['19:22', 'Cierre', 'Viaje cerrado en tu sistema']],
+    log: [['05:30', 'WhatsApp', 'Indicaciones respondidas'], ['09:15', 'Satelital', 'GPS vigente'], ['14:10', 'Llamada', 'Sin novedad reportada'], ['14:52', 'Entrega', 'Cumplido recibido'], ['15:10', 'Revisión', 'Cumplido aprobado'], ['15:11', 'Factura', 'Factura emitida'], ['15:12', 'Cierre', 'Viaje cerrado en tu sistema']],
     decide: 'Tu equipo decide.',
     decideBody: 'Los agentes resuelven lo que pueden. Las personas revisan lo importante.',
-    forLabel: 'Para quién es',
+    pilot: {
+      title: ['Compruébalo primero', 'en una ruta.'],
+      body: 'Elige una ruta que ya operas. CrossDock la trabaja junto a tu equipo y la comparamos con tus propios números antes de que decidas nada.',
+      measuresLabel: 'Qué medimos',
+      measures: [
+        { title: 'Horas de coordinación por viaje', body: 'El tiempo que tu equipo dedica a perseguir posiciones, llamadas y mensajes, antes y durante el piloto.' },
+        { title: 'Días del cumplido a la factura', body: 'Cuánto tarda el cumplido en revisarse y el viaje en facturarse y cerrarse.' },
+        { title: 'Novedades resueltas sin intervención', body: 'La proporción que el agente resuelve solo, frente al 70% que puede resolver.' },
+      ],
+      steps: ['Elegir una ruta', 'Registrar la línea base de hoy', 'Operar y revisar juntos', 'Decidir con los números'],
+      stepsLabel: 'Cómo funciona el piloto',
+      proof: 'Aún no publicamos resultados de pilotos. Los primeros aparecerán aquí cuando un cliente acepte compartirlos.',
+      priceLabel: 'Cómo se cobra',
+      price: 'El piloto en una ruta es gratis. Antes de que termine, te damos un precio claro para continuar, sin sorpresas. Tu TMS, ERP y WMS se quedan donde están.',
+      cta: 'Empezar un piloto gratis',
+      ctaNote: 'Empezamos con una llamada de 30 minutos para elegir la ruta.',
+    },
+    trust: {
+      title: ['El conductor consiente.', 'Tú mantienes el control.'],
+      body: 'Las preguntas que primero hacen los equipos de operaciones, respondidas sin rodeos. Aquí no declaramos certificaciones.',
+      items: [
+        { title: 'Primero, el consentimiento del conductor', body: 'El conductor es informado y acepta antes de que CrossDock le escriba o lo llame en tu nombre.' },
+        { title: 'Ubicación desde tu propio proveedor', body: 'Las posiciones vienen del proveedor satelital que tu flota ya usa. CrossDock no instala rastreo en el celular del conductor.' },
+        { title: 'Las personas deciden', body: 'El agente prepara y tu equipo revisa donde importa. Lo que dice un conductor queda registrado como su reporte.' },
+        { title: 'Un registro, tus datos', body: 'Posiciones, mensajes, llamadas y cumplido quedan en un solo registro del viaje. Los datos de tus viajes se usan para operar, no se venden.' },
+      ],
+      privacy: 'Leer la política de privacidad',
+    },
     forTitle: ['Para operaciones', 'que viven en la carretera.'],
     audiences: [
       { title: 'Transportadoras y operadores de carga', body: 'Sigue cada vehículo y cada conductor sin llenar el día de llamadas, y cierra viajes para cobrar y pagar antes.' },
       { title: 'Equipos de logística de generadores de carga', body: 'Sabe cómo va cada despacho, responde a tus clientes con contexto y recibe cada cumplido listo para revisar.' },
       { title: 'Operaciones de fulfillment y e-commerce', body: 'Coordina despachos, novedades y cumplidos entre aliados.' },
     ],
-    roadLabel: 'Por qué CrossDock',
     roadTitle: ['Sabemos lo que pasa', 'en la carretera.'],
     roadBody: 'Nuestros fundadores han dirigido empresas de transporte de carga y de fulfillment de e-commerce en Colombia. CrossDock AI nace de ese día a día: las actualizaciones que no llegan, los documentos que van y vienen y las novedades que no dan espera.',
     tags: ['Transporte de carga', 'Fulfillment de e-commerce', 'Colombia'],
@@ -169,6 +231,18 @@ const copy = {
       { title: 'Tus sistemas se quedan.', body: 'CrossDock trabaja sobre tu TMS, ERP y WMS.' },
       { title: 'Lo reportado, como reportado.', body: 'Lo que dice un conductor queda registrado como su reporte.' },
     ],
+    faq: {
+      title: ['Preguntas', 'frecuentes.'],
+      items: [
+        { q: '¿Con qué TMS, ERP y proveedores GPS se conecta?', a: 'Hoy rastreamos con Satrack, por su API oficial o con el usuario del portal si el vehículo no tiene perfil. Los viajes se registran en la plataforma o se importan desde Excel, y el cumplido aprobado te llega listo para registrarlo en tu TMS. ¿Usas otro TMS, ERP o proveedor GPS? Construimos la conexión contigo. Nos adaptamos a la forma en que ya trabaja tu operación, no al revés.' },
+        { q: '¿Necesito autorización del conductor?', a: 'Sí. Para seguir el vehículo y para escribirle o llamar al conductor, el conductor tiene que haberlo autorizado. Sin esa autorización no lo contactamos.' },
+        { q: '¿Qué pasa si el conductor no contesta?', a: 'Si no contesta una llamada automática, volvemos a llamar a los 10 minutos. Si tampoco contesta, avisamos al coordinador por WhatsApp. Mientras tanto, el GPS sigue vigilando el viaje. Ante una novedad crítica (accidente, posible hurto) que nadie atiende en 5 minutos, llamamos al celular de avisos de la empresa.' },
+        { q: '¿Cuánto tarda empezar?', a: 'Solo necesitamos firmar un acuerdo de confidencialidad (NDA), tener acceso a tus vehículos en tu satelital y contar con la autorización de tus conductores.' },
+        { q: '¿Cómo se maneja un cumplido ilegible?', a: 'El OCR lee la foto y propone los datos, pero siempre los aprueba una persona. Si la foto no sirve, se rechaza con un motivo y el conductor recibe por WhatsApp la solicitud de un nuevo soporte. Si una entrega sigue sin foto, avisamos al coordinador a las 6 horas y otra vez a las 24 horas, y ese segundo aviso también le llega al conductor.' },
+        { q: '¿Se integra con el RNDC?', a: 'Todavía no transmitimos al RNDC; hoy reportas con el cumplido que te entregamos. Si para ti es prioridad, lo construimos contigo.' },
+      ],
+    },
+    book: 'Agendar una demo',
     demoTitle: ['Trae tu ruta', 'más difícil.'],
     demoBody: 'En 30 minutos revisamos cómo se coordina hoy esa ruta y cómo funcionaría con CrossDock AI.',
     ticket: { from: 'Origen', fromValue: 'Tu operación hoy', to: 'Destino', toValue: 'Una demo enfocada en tus viajes', length: 'Duración', lengthValue: '30 min', where: 'Lugar', whereValue: 'Google Meet', when: 'Cuándo', whenValue: 'Eliges en Google Calendar' },
@@ -335,9 +409,8 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
 
         <section className="rt-trip" id="trip" aria-labelledby="rt-trip-title">
           <div className="dx-wrap">
-            <p className="rt-kicker">{t.tripLabel}</p>
             <h2 id="rt-trip-title">{t.tripTitle[0]}<br /><span>{t.tripTitle[1]}</span></h2>
-            <div className="rt-flow">
+            <ScrollFlow className="rt-flow">
               {[t.before, t.road].map((stage, index) => {
                 const first = index ? roadStart : 1;
                 return (
@@ -349,7 +422,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
                   </div>
                 );
               })}
-            </div>
+            </ScrollFlow>
           </div>
         </section>
 
@@ -359,7 +432,7 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
             <h2 id="rt-after-title">{t.after.title}</h2>
             <p className="rt-after-lead">{t.after.lead}</p>
             <ol className="rt-chain">{t.after.chain.map(step => <li key={step}>{step}</li>)}</ol>
-            <div className="rt-flow">
+            <ScrollFlow className="rt-flow">
               <ol className="rt-stops" start={afterStart}>
                 {t.after.stops.map((stop, i) => <StopRow key={stop.name} stop={stop} n={afterStart + i} t={t} Title="h3" />)}
                 <li className="rt-stop-row rt-stop-end">
@@ -367,18 +440,41 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
                   <div className="rt-stop-copy"><h3>{t.decide}</h3><p>{t.decideBody}</p></div>
                 </li>
               </ol>
+            </ScrollFlow>
+          </div>
+        </section>
+
+        <section className="rt-pilot" id="pilot" aria-labelledby="rt-pilot-title">
+          <div className="dx-wrap">
+            <h2 id="rt-pilot-title">{t.pilot.title[0]}<br /><span>{t.pilot.title[1]}</span></h2>
+            <p className="rt-section-lead">{t.pilot.body}</p>
+            <h3 className="rt-subhead">{t.pilot.measuresLabel}</h3>
+            <ul className="rt-audiences rt-measures">
+              {t.pilot.measures.map(measure => <li key={measure.title}><h4>{measure.title}</h4><p>{measure.body}</p></li>)}
+            </ul>
+            <div className="rt-pilot-grid">
+              <div>
+                <h3 className="rt-subhead">{t.pilot.stepsLabel}</h3>
+                <ol className="rt-pilot-steps">{t.pilot.steps.map(step => <li key={step}>{step}</li>)}</ol>
+              </div>
+              <div>
+                <h3 className="rt-subhead">{t.pilot.priceLabel}</h3>
+                <p className="rt-price">{t.pilot.price}</p>
+                <div className="rt-actions">
+                  <a className="dx-btn rt-btn" href={demoHref}>{t.pilot.cta}<Arrow /></a>
+                  <span className="rt-cta-note">{t.pilot.ctaNote}</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="rt-for" id="for-who" aria-labelledby="rt-for-title">
           <div className="dx-wrap">
-            <p className="rt-kicker">{t.forLabel}</p>
             <h2 id="rt-for-title">{t.forTitle[0]}<br />{t.forTitle[1]}</h2>
             <ul className="rt-audiences">
               {t.audiences.map((audience, index) => (
                 <li key={audience.title}>
-                  <svg viewBox="0 0 120 40" aria-hidden="true" className="rt-glyph"><path d={['M4 30 C 30 30, 40 10, 64 10 S 100 26, 116 10', 'M4 20 H 48 C 60 20, 60 32, 72 32 H 116', 'M4 10 C 24 10, 30 30, 52 30 S 80 10, 116 30'][index]} /><circle cx="4" cy={[30, 20, 10][index]} r="4" /><circle cx="116" cy={[10, 32, 30][index]} r="4" /></svg>
                   <h3>{audience.title}</h3>
                   <p>{audience.body}</p>
                 </li>
@@ -387,10 +483,29 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <section className="rt-trust" id="trust" aria-labelledby="rt-trust-title">
+          <div className="dx-wrap">
+            <h2 id="rt-trust-title">{t.trust.title[0]}<br /><span>{t.trust.title[1]}</span></h2>
+            <p className="rt-section-lead">{t.trust.body}</p>
+            <ul className="rt-audiences rt-trust-items">
+              {t.trust.items.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.body}</p></li>)}
+            </ul>
+            <p className="rt-trust-link"><a className="dx-link" href={privacyPath(locale)}>{t.trust.privacy}<Arrow /></a></p>
+          </div>
+        </section>
+
+        <section className="rt-faq" id="faq" aria-labelledby="rt-faq-title">
+          <div className="dx-wrap rt-faq-inner">
+            <h2 id="rt-faq-title">{t.faq.title[0]}<br /><span>{t.faq.title[1]}</span></h2>
+            <div className="rt-faq-list">
+              {t.faq.items.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
+            </div>
+          </div>
+        </section>
+
         <section className="rt-road" id="road" aria-labelledby="rt-road-title">
           <div className="dx-wrap rt-road-inner">
             <div>
-              <p className="rt-kicker rt-kicker-light">{t.roadLabel}</p>
               <h2 id="rt-road-title">{t.roadTitle[0]}<br /><span>{t.roadTitle[1]}</span></h2>
               <p className="rt-road-body">{t.roadBody}</p>
               <ul className="rt-tags">{t.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -420,9 +535,8 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
                   <div><dt>{t.ticket.where}</dt><dd>{t.ticket.whereValue}</dd></div>
                   <div><dt>{t.ticket.when}</dt><dd>{t.ticket.whenValue}</dd></div>
                 </dl>
-                <a className="dx-btn rt-btn" href={demoHref}>{t.primary}<Arrow /></a>
+                <a className="dx-btn rt-btn" href={demoHref}>{t.book}<Arrow /></a>
               </div>
-              <div className="rt-ticket-stub" aria-hidden="true"><Mark /><span>cross-dock.ai</span></div>
             </div>
           </div>
         </section>
