@@ -1,7 +1,7 @@
 import { Arrow, Icon, Mark } from '@/components/icons';
 import { demoPath, privacyPath, type Locale } from '@/lib/i18n';
 import { Carlos } from './carlos';
-import { PointerFigure, ScrollFlow } from './route-motion';
+import { ScrollFlow } from './route-motion';
 import { ProtoFooter, ProtoHeader } from './proto-chrome';
 import './styles/proto-base.css';
 import './styles/route.css';
@@ -10,7 +10,7 @@ import './styles/route-tones.css';
 /* Direction B: one trip is the narrative thread, in three stages from loading appointment to invoice. */
 const copy = {
   en: {
-    nav: [{ href: '#trip', label: 'The trip' }, { href: '#stage-after', label: 'Delivered to paid' }, { href: '#pilot', label: 'Free pilot' }, { href: '#trust', label: 'Security' }, { href: '#road', label: 'Why CrossDock' }],
+    nav: [{ href: '#trip', label: 'The trip' }, { href: '#pilot', label: 'Free pilot' }, { href: '#trust', label: 'Security' }, { href: '#road', label: 'Why CrossDock' }],
     title: ['Booked', 'to paid.'],
     lead: 'CrossDock AI reminds the driver of the loading appointment, follows the trip by satellite GPS, WhatsApp and calls, reads the proof of delivery and can leave the trip invoiced and closed in your system.',
     primary: 'Start a free pilot',
@@ -28,7 +28,6 @@ const copy = {
     stagesLabel: 'The three stages of the trip',
     stageWord: 'Stage',
     tms: 'On top of your TMS, ERP and WMS, without replacing them.',
-    tripLabel: 'The trip',
     tripTitle: ['Seven moments where coordination', 'usually breaks. Covered.'],
     before: {
       id: 'stage-before',
@@ -72,7 +71,6 @@ const copy = {
     decide: 'Your team decides.',
     decideBody: 'Agents resolve what they can. People review what matters.',
     pilot: {
-      label: 'Free pilot',
       title: ['Prove it on', 'one lane first.'],
       body: 'Pick one lane you already run. CrossDock works it alongside your team, and we compare it against your own numbers before you decide anything.',
       measuresLabel: 'What we measure',
@@ -89,7 +87,6 @@ const copy = {
       ctaNote: 'We start with a 30-minute call to choose the lane.',
     },
     trust: {
-      label: 'Security and consent',
       title: ['Drivers consent.', 'You stay in control.'],
       body: 'Questions operations teams ask first, answered plainly. No certifications are claimed here.',
       items: [
@@ -100,14 +97,12 @@ const copy = {
       ],
       privacy: 'Read the privacy policy',
     },
-    forLabel: 'Who it is for',
     forTitle: ['Built for operations', 'that live on the road.'],
     audiences: [
       { title: 'Carriers and freight operators', body: 'Follow every vehicle and driver without filling the day with calls, and close trips so you can bill and pay sooner.' },
       { title: 'Shipper logistics teams', body: 'Know how each load is going, give customers answers with context and get every proof of delivery ready to review.' },
       { title: 'E-commerce fulfillment', body: 'Coordinate dispatches, exceptions and proofs of delivery across partners.' },
     ],
-    roadLabel: 'Why CrossDock',
     roadTitle: ['We know what happens', 'on the road.'],
     roadBody: 'Our founders have run freight transportation and e-commerce fulfillment businesses in Colombia. CrossDock AI comes from that day-to-day: the missing updates, the document handoffs and the exceptions that do not wait.',
     tags: ['Freight transportation', 'E-commerce fulfillment', 'Colombia'],
@@ -125,7 +120,7 @@ const copy = {
     footer: 'Every trip, followed through. Built by logistics operators.',
   },
   es: {
-    nav: [{ href: '#trip', label: 'El recorrido' }, { href: '#stage-after', label: 'Cumplido y cobro' }, { href: '#pilot', label: 'Piloto gratis' }, { href: '#trust', label: 'Seguridad' }, { href: '#road', label: 'Por qué CrossDock' }],
+    nav: [{ href: '#trip', label: 'El recorrido' }, { href: '#pilot', label: 'Piloto gratis' }, { href: '#trust', label: 'Seguridad' }, { href: '#road', label: 'Por qué CrossDock' }],
     title: ['Del cargue', 'al cobro.'],
     lead: 'CrossDock AI le recuerda la cita de cargue al conductor, sigue el viaje por satelital, WhatsApp y llamadas, lee los cumplidos y puede dejar el viaje facturado y cerrado en tu sistema.',
     primary: 'Empezar un piloto gratis',
@@ -143,7 +138,6 @@ const copy = {
     stagesLabel: 'Las tres etapas del viaje',
     stageWord: 'Etapa',
     tms: 'Sobre tu TMS, ERP y WMS, sin reemplazarlos.',
-    tripLabel: 'El recorrido',
     tripTitle: ['Siete momentos donde la coordinación', 'suele romperse. Cubiertos.'],
     before: {
       id: 'stage-before',
@@ -187,7 +181,6 @@ const copy = {
     decide: 'Tu equipo decide.',
     decideBody: 'Los agentes resuelven lo que pueden. Las personas revisan lo importante.',
     pilot: {
-      label: 'Piloto gratis',
       title: ['Compruébalo primero', 'en una ruta.'],
       body: 'Elige una ruta que ya operas. CrossDock la trabaja junto a tu equipo y la comparamos con tus propios números antes de que decidas nada.',
       measuresLabel: 'Qué medimos',
@@ -205,7 +198,6 @@ const copy = {
       ctaNote: 'Empezamos con una llamada de 30 minutos para elegir la ruta.',
     },
     trust: {
-      label: 'Seguridad y consentimiento',
       title: ['El conductor consiente.', 'Tú mantienes el control.'],
       body: 'Las preguntas que primero hacen los equipos de operaciones, respondidas sin rodeos. Aquí no declaramos certificaciones.',
       items: [
@@ -216,14 +208,12 @@ const copy = {
       ],
       privacy: 'Leer la política de privacidad',
     },
-    forLabel: 'Para quién es',
     forTitle: ['Para operaciones', 'que viven en la carretera.'],
     audiences: [
       { title: 'Transportadoras y operadores de carga', body: 'Sigue cada vehículo y cada conductor sin llenar el día de llamadas, y cierra viajes para cobrar y pagar antes.' },
       { title: 'Equipos de logística de generadores de carga', body: 'Sabe cómo va cada despacho, responde a tus clientes con contexto y recibe cada cumplido listo para revisar.' },
       { title: 'Operaciones de fulfillment y e-commerce', body: 'Coordina despachos, novedades y cumplidos entre aliados.' },
     ],
-    roadLabel: 'Por qué CrossDock',
     roadTitle: ['Sabemos lo que pasa', 'en la carretera.'],
     roadBody: 'Nuestros fundadores han dirigido empresas de transporte de carga y de fulfillment de e-commerce en Colombia. CrossDock AI nace de ese día a día: las actualizaciones que no llegan, los documentos que van y vienen y las novedades que no dan espera.',
     tags: ['Transporte de carga', 'Fulfillment de e-commerce', 'Colombia'],
@@ -251,7 +241,7 @@ const STOP_LABELS = [{ x: 70, y: 62, textAnchor: 'middle' }, { x: 352, y: 282, t
 
 function HeroMap({ t }: { t: Copy }) {
   return (
-    <PointerFigure className="rt-map" label={t.mapLabel}>
+    <figure className="rt-map" role="img" aria-label={t.mapLabel}>
       <svg viewBox="0 0 760 560" fill="none" aria-hidden="true">
         <defs>
           <pattern id="rt-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" className="rt-grid-line" /></pattern>
@@ -282,7 +272,7 @@ function HeroMap({ t }: { t: Copy }) {
           </li>
         ))}
       </ol>
-    </PointerFigure>
+    </figure>
   );
 }
 
@@ -400,7 +390,6 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
 
         <section className="rt-trip" id="trip" aria-labelledby="rt-trip-title">
           <div className="dx-wrap">
-            <p className="rt-kicker">{t.tripLabel}</p>
             <h2 id="rt-trip-title">{t.tripTitle[0]}<br /><span>{t.tripTitle[1]}</span></h2>
             <ScrollFlow className="rt-flow">
               {[t.before, t.road].map((stage, index) => {
@@ -438,7 +427,6 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
 
         <section className="rt-pilot" id="pilot" aria-labelledby="rt-pilot-title">
           <div className="dx-wrap">
-            <p className="rt-kicker">{t.pilot.label}</p>
             <h2 id="rt-pilot-title">{t.pilot.title[0]}<br /><span>{t.pilot.title[1]}</span></h2>
             <p className="rt-section-lead">{t.pilot.body}</p>
             <h3 className="rt-subhead">{t.pilot.measuresLabel}</h3>
@@ -464,12 +452,10 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
 
         <section className="rt-for" id="for-who" aria-labelledby="rt-for-title">
           <div className="dx-wrap">
-            <p className="rt-kicker">{t.forLabel}</p>
             <h2 id="rt-for-title">{t.forTitle[0]}<br />{t.forTitle[1]}</h2>
             <ul className="rt-audiences">
               {t.audiences.map((audience, index) => (
                 <li key={audience.title}>
-                  <svg viewBox="0 0 120 40" aria-hidden="true" className="rt-glyph"><path d={['M4 30 C 30 30, 40 10, 64 10 S 100 26, 116 10', 'M4 20 H 48 C 60 20, 60 32, 72 32 H 116', 'M4 10 C 24 10, 30 30, 52 30 S 80 10, 116 30'][index]} /><circle cx="4" cy={[30, 20, 10][index]} r="4" /><circle cx="116" cy={[10, 32, 30][index]} r="4" /></svg>
                   <h3>{audience.title}</h3>
                   <p>{audience.body}</p>
                 </li>
@@ -480,7 +466,6 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
 
         <section className="rt-trust" id="trust" aria-labelledby="rt-trust-title">
           <div className="dx-wrap">
-            <p className="rt-kicker">{t.trust.label}</p>
             <h2 id="rt-trust-title">{t.trust.title[0]}<br /><span>{t.trust.title[1]}</span></h2>
             <p className="rt-section-lead">{t.trust.body}</p>
             <ul className="rt-audiences rt-trust-items">
@@ -493,7 +478,6 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
         <section className="rt-road" id="road" aria-labelledby="rt-road-title">
           <div className="dx-wrap rt-road-inner">
             <div>
-              <p className="rt-kicker rt-kicker-light">{t.roadLabel}</p>
               <h2 id="rt-road-title">{t.roadTitle[0]}<br /><span>{t.roadTitle[1]}</span></h2>
               <p className="rt-road-body">{t.roadBody}</p>
               <ul className="rt-tags">{t.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
@@ -529,7 +513,6 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
                 </dl>
                 <a className="dx-btn rt-btn" href={demoHref}>{t.book}<Arrow /></a>
               </div>
-              <div className="rt-ticket-stub" aria-hidden="true"><Mark /><span>cross-dock.ai</span></div>
             </div>
           </div>
         </section>

@@ -40,27 +40,3 @@ export function ScrollFlow({ className, children }: { className?: string; childr
   }, []);
   return <div ref={ref} className={className}><span className="rt-flow-truck" aria-hidden="true" />{children}</div>;
 }
-
-/** The hero map: its cards drift slightly toward the pointer. Decorative only. */
-export function PointerFigure({ className, label, children }: { className?: string; label: string; children: ReactNode }) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const figure = ref.current;
-    if (!figure || reducedMotion() || !window.matchMedia('(hover: hover) and (min-width: 761px)').matches) return;
-    let frame = 0;
-    const move = (event: PointerEvent) => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const box = figure.getBoundingClientRect();
-        figure.style.setProperty('--mx', (((event.clientX - box.left) / box.width) * 2 - 1).toFixed(3));
-        figure.style.setProperty('--my', (((event.clientY - box.top) / box.height) * 2 - 1).toFixed(3));
-      });
-    };
-    const leave = () => { figure.style.setProperty('--mx', '0'); figure.style.setProperty('--my', '0'); };
-    window.addEventListener('pointermove', move, { passive: true });
-    figure.addEventListener('pointerleave', leave);
-    return () => { if (frame) cancelAnimationFrame(frame); window.removeEventListener('pointermove', move); figure.removeEventListener('pointerleave', leave); };
-  }, []);
-  return <figure ref={ref} className={className} role="img" aria-label={label}>{children}</figure>;
-}
