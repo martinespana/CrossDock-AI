@@ -38,5 +38,12 @@ export function ScrollFlow({ className, children }: { className?: string; childr
       window.removeEventListener('resize', onScroll);
     };
   }, []);
-  return <div ref={ref} className={className}><span className="rt-flow-truck" aria-hidden="true" />{children}</div>;
+  return <div ref={ref} className={className}><span className="rt-flow-truck" aria-hidden="true">
+    <svg viewBox="0 0 26 46" focusable="false">
+      <rect x="3" y="0" width="20" height="28" rx="3" className="rt-truck-trailer" />
+      <path d="M8 6v16M13 6v16M18 6v16" className="rt-truck-trailer-line" />
+      <rect x="4" y="30" width="18" height="15" rx="4" className="rt-truck-cab" />
+      <rect x="7" y="38" width="12" height="4" rx="1.5" className="rt-truck-glass" />
+    </svg>
+  </span>{children}</div>;
 }
