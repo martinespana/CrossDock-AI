@@ -1,6 +1,7 @@
 import { Arrow, Icon, Mark } from '@/components/icons';
 import { demoPath, type Locale } from '@/lib/i18n';
 import { ProtoFooter, ProtoHeader } from './proto-chrome';
+import { LiveDemo, type LiveCopy } from './route-live';
 import { navLinks } from './shared';
 import './styles/proto-base.css';
 import './styles/route.css';
@@ -9,20 +10,102 @@ import './styles/route-tones.css';
 /* Direction B: one trip is the narrative thread, in three stages from loading appointment to invoice. */
 const copy = {
   en: {
-    title: ['Booked', 'to paid.'],
-    lead: 'CrossDock AI reminds the driver of the loading appointment, follows the trip by satellite GPS, WhatsApp and calls, reads the proof of delivery and can leave the trip invoiced and closed in your system.',
+    title: 'Stop chasing trucks.',
+    lead: 'AI agents that check the satellite GPS, talk to drivers on WhatsApp and by phone, and log every exception. Your team handles only what needs a person.',
     primary: 'Book a demo',
-    secondary: 'Follow the trip',
-    mapLabel: 'Trip from Dallas to San Antonio: the driver is reminded of the loading appointment, a satellite check confirms a current GPS position near Austin, and after delivery the proof of delivery is read.',
-    stopsMap: ['Dallas', 'Austin', 'San Antonio'],
+    tryLive: 'Try CrossDock live',
     route: 'Dallas → San Antonio',
     chatTimes: ['8:00 AM', '8:01 AM'],
     lastCheck: '11:15 AM',
-    events: [
-      { time: '7:00 AM', icon: 'clock', title: 'Loading appointment', body: 'Reminder sent to the driver' },
-      { time: '11:15 AM', icon: 'signal', title: 'Satellite check', body: 'Current GPS position' },
-      { time: '12:54 PM', icon: 'file', title: 'Proof of delivery read', body: 'Ready for review and close' },
-    ],
+    console: {
+      label: 'The CrossDock app: Carlos reports a lane closure on WhatsApp, the agent logs the exception, moves the expected arrival to 4:40 PM and alerts the coordinator.',
+      window: 'Trip 0418',
+      places: ['Dallas', 'Austin', 'San Antonio'],
+      status: ['On the road', 'Exception'],
+      facts: [['Driver', 'Carlos'], ['Truck', 'ABC-1234']],
+      etaLabel: 'Expected arrival',
+      eta: ['2:10 PM', '4:40 PM'],
+      log: [['1:15 PM', 'Satellite', 'Current GPS'], ['1:20 PM', 'Exception', 'Lane closure, reported on WhatsApp'], ['1:20 PM', 'Alert', 'Coordinator notified']],
+      chat: 'WhatsApp · Carlos',
+      driver: ['Lane closure on I-35 near Austin. I’m going to be late.', '1:19 PM'],
+      agent: ['Got it, Carlos. I logged the exception and your new arrival time: 4:40 PM. I’ve flagged it for your coordinator.', '1:20 PM'],
+      by: 'Answered by the CrossDock agent',
+    },
+    vs: {
+      label: 'With and without',
+      title: ['The same trip.', 'Two ways to run it.'],
+      without: {
+        title: 'Without CrossDock',
+        rows: [['7:40 AM', 'You call the driver. No answer.'], ['8:15 AM', 'You text on WhatsApp. Still no reply.'], ['9:05 AM', 'You open the satellite portal in another tab to find the truck.'], ['10:30 AM', 'The customer asks about the load and you don’t have the answer.'], ['11:00 AM', 'You update the spreadsheet by hand.']],
+        foot: 'A whole morning on one trip.',
+      },
+      with: {
+        title: 'With CrossDock',
+        rows: [['Every 15 min', 'Satellite', 'Current GPS'], ['5:31 AM', 'WhatsApp', 'The driver confirmed the instructions'], ['12:10 PM', 'AI call', 'No issues, arriving in 40 min, as the driver reported'], ['1:20 PM', 'Exception', 'Lane closure, coordinator alerted']],
+        foot: 'Your team handles what needs a person.',
+      },
+    },
+    live: {
+      id: 'live',
+      label: 'CrossDock live',
+      title: ['Try it yourself.', 'Choose what happens on the trip.'],
+      lead: 'Pick a case and answer as the driver or as your team. The trip panel updates with every step.',
+      tabsLabel: 'Choose a case',
+      turn: 'Your turn',
+      typing: 'CrossDock is replying…',
+      replay: 'Play again',
+      cta: 'Book a demo',
+      by: 'Replies from the CrossDock agent',
+      scenarios: [
+        {
+          id: 'exception', tab: 'Exception on the road', channel: 'WhatsApp · Carlos', you: 'you are Carlos, the driver',
+          panel: { status: 'On the road', tone: 'ok', etaLabel: 'Expected arrival', eta: '2:10 PM', truck: 42 },
+          log: [['1:15 PM', 'Satellite', 'Current GPS']],
+          steps: [
+            { you: true, time: '1:19 PM', text: 'Lane closure on I-35 near Austin. I’m going to be late.' },
+            { time: '1:19 PM', text: 'Thanks for the heads-up, Carlos. What time do you expect to reach San Antonio?' },
+            { you: true, time: '1:20 PM', text: 'Around 4:40 PM.' },
+            { time: '1:20 PM', text: 'Done. I logged the exception and your new arrival time: 4:40 PM. I’ve flagged it for your coordinator.', set: { status: 'Exception', tone: 'alert', eta: '4:40 PM', oldEta: '2:10 PM' }, log: [['1:20 PM', 'Exception', 'Lane closure, reported on WhatsApp'], ['1:20 PM', 'Alert', 'Coordinator notified']] },
+          ],
+        },
+        {
+          id: 'call', tab: 'Check-in call', channel: 'AI call · Carlos', you: 'you are Carlos, the driver',
+          panel: { status: 'On the road', tone: 'ok', etaLabel: 'Expected arrival', eta: '2:10 PM', truck: 62 },
+          log: [['12:00 PM', 'Satellite', 'Current GPS']],
+          steps: [
+            { time: '12:10 PM', text: 'Hi, Carlos. This is CrossDock calling about your trip to San Antonio. How is it going?' },
+            { you: true, time: '12:10 PM', text: 'Good, no issues.' },
+            { time: '12:11 PM', text: 'Are the truck and the load in good shape? What time do you expect to arrive?' },
+            { you: true, time: '12:11 PM', text: 'All good. I’ll be there around 2:00 PM.' },
+            { time: '12:12 PM', text: 'Great, that’s logged. Safe travels, Carlos.', set: { etaLabel: 'Reported arrival', eta: '2:00 PM', oldEta: '2:10 PM' }, log: [['12:12 PM', 'Call', 'No issues, arriving at 2:00 PM, as the driver reported']] },
+          ],
+        },
+        {
+          id: 'appointment', tab: 'Loading appointment', channel: 'WhatsApp · Carlos', you: 'you are Carlos, the driver',
+          panel: { status: 'Appointment set', tone: 'ok', etaLabel: 'Loading appointment', eta: '7:30 AM', truck: 0 },
+          log: [['5:30 PM', 'Appointment', 'Set by the carrier: tomorrow 7:30 AM, Dallas']],
+          steps: [
+            { time: '6:00 PM', text: 'Hi, Carlos. A reminder of your loading appointment tomorrow at 7:30 AM in Dallas. Can you confirm?' },
+            { you: true, time: '6:04 PM', text: 'Confirmed, I’ll be there.' },
+            { time: '6:04 PM', text: 'Thanks, Carlos. I’ll check in with you before the appointment.', set: { status: 'Confirmed' }, log: [['6:04 PM', 'Appointment', 'Confirmed by the driver']] },
+            { time: '6:45 AM', text: 'Good morning, Carlos. Are you on your way to loading?' },
+            { you: true, time: '6:46 AM', text: 'Yes, almost there.' },
+            { time: '6:46 AM', text: 'Great, that’s logged.', set: { status: 'Heading to loading' }, log: [['6:46 AM', 'Follow-up', 'On the way to loading, as the driver reported']] },
+          ],
+        },
+        {
+          id: 'pod', tab: 'Proof of delivery', channel: 'Proof of delivery · Trip 0418', you: 'you are the operations team',
+          panel: { status: 'Delivered', tone: 'ok', etaLabel: 'Proof of delivery', eta: 'Pending', truck: 100 },
+          log: [['12:52 PM', 'Delivery', 'Load delivered in San Antonio']],
+          steps: [
+            { you: true, time: '12:55 PM', text: 'pod-WB-4821.jpg', action: 'Upload the proof of delivery photo', file: true },
+            { time: '12:56 PM', text: 'I read the document: proof of delivery, waybill WB-4821, San Antonio, received Nov 8 at 12:52 PM, 42,300 lb. Ready for your review.', set: { status: 'To review', tone: 'alert', eta: 'To review' }, log: [['12:56 PM', 'Read', 'Waybill WB-4821, 42,300 lb']] },
+            { you: true, time: '1:10 PM', text: 'Approved.', action: 'Approve the proof of delivery' },
+            { time: '1:10 PM', text: 'Proof of delivery approved by your team.', set: { status: 'Approved', tone: 'ok', eta: 'Approved' }, log: [['1:10 PM', 'Review', 'Proof of delivery approved']] },
+          ],
+        },
+      ],
+    },
     stagesLabel: 'The three stages of the trip',
     stageWord: 'Stage',
     tms: 'On top of your TMS, ERP and WMS, without replacing them.',
@@ -91,20 +174,102 @@ const copy = {
     contact: 'Prefer email?',
   },
   es: {
-    title: ['Del cargue', 'al cobro.'],
-    lead: 'CrossDock AI le recuerda la cita de cargue al conductor, sigue el viaje por satelital, WhatsApp y llamadas, lee los cumplidos y puede dejar el viaje facturado y cerrado en tu sistema.',
+    title: 'Deja de perseguir camiones.',
+    lead: 'Agentes de IA que consultan el satelital, hablan con el conductor por WhatsApp y por teléfono, y registran cada novedad. Tu equipo atiende solo lo que necesita una persona.',
     primary: 'Agendar una demo',
-    secondary: 'Sigue el recorrido',
-    mapLabel: 'Viaje de Bogotá a Buenaventura: se le recuerda la cita de cargue al conductor, una consulta satelital confirma el GPS vigente cerca de Armenia y, después de la entrega, se lee el cumplido.',
-    stopsMap: ['Bogotá', 'Armenia', 'Buenaventura'],
+    tryLive: 'Prueba CrossDock en vivo',
     route: 'Bogotá → Buenaventura',
     chatTimes: ['05:30', '05:31'],
     lastCheck: '13:15',
-    events: [
-      { time: '04:30', icon: 'clock', title: 'Cita de cargue', body: 'Recordatorio enviado al conductor' },
-      { time: '13:15', icon: 'signal', title: 'Consulta satelital', body: 'GPS vigente' },
-      { time: '19:04', icon: 'file', title: 'Cumplido leído', body: 'Listo para revisión y cierre' },
-    ],
+    console: {
+      label: 'La aplicación de CrossDock: Carlos reporta por WhatsApp un cierre en La Línea, el agente registra la novedad, mueve la llegada prevista a las 16:40 y avisa al coordinador.',
+      window: 'Viaje 0418',
+      places: ['Bogotá', 'La Línea', 'Buenaventura'],
+      status: ['En ruta', 'Con novedad'],
+      facts: [['Conductor', 'Carlos'], ['Placa', 'ABC123']],
+      etaLabel: 'Llegada prevista',
+      eta: ['14:10', '16:40'],
+      log: [['13:15', 'Satelital', 'GPS vigente'], ['13:20', 'Novedad', 'Cierre en la vía, reportado por WhatsApp'], ['13:20', 'Aviso', 'Coordinador avisado']],
+      chat: 'WhatsApp · Carlos',
+      driver: ['Hay un cierre en La Línea. Voy a llegar tarde.', '13:19'],
+      agent: ['Entendido, Carlos. Registré la novedad y tu nueva hora de llegada: 16:40. Ya dejé el aviso para el coordinador.', '13:20'],
+      by: 'Respuesta del agente de CrossDock',
+    },
+    vs: {
+      label: 'Sin y con',
+      title: ['El mismo viaje.', 'Dos maneras de llevarlo.'],
+      without: {
+        title: 'Sin CrossDock',
+        rows: [['07:40', 'Llamas al conductor. No contesta.'], ['08:15', 'Le escribes por WhatsApp. Sigue sin responder.'], ['09:05', 'Abres el satelital en otra pestaña para ver dónde va.'], ['10:30', 'El cliente pregunta por su carga y no tienes la respuesta.'], ['11:00', 'Actualizas el Excel a mano.']],
+        foot: 'Toda la mañana en un solo viaje.',
+      },
+      with: {
+        title: 'Con CrossDock',
+        rows: [['Cada 15 min', 'Satelital', 'GPS vigente'], ['05:31', 'WhatsApp', 'El conductor confirmó las indicaciones'], ['12:10', 'Llamada con IA', 'Sin novedad, llega en 40 min, según el conductor'], ['13:20', 'Novedad', 'Cierre en la vía, coordinador avisado']],
+        foot: 'Tu equipo atiende lo que necesita una persona.',
+      },
+    },
+    live: {
+      id: 'en-vivo',
+      label: 'CrossDock en vivo',
+      title: ['Pruébalo tú.', 'Elige qué pasa en el viaje.'],
+      lead: 'Elige un caso y responde como el conductor o como tu equipo. El panel del viaje se actualiza con cada paso.',
+      tabsLabel: 'Elige un caso',
+      turn: 'Tu turno',
+      typing: 'CrossDock está respondiendo…',
+      replay: 'Repetir',
+      cta: 'Agendar una demo',
+      by: 'Respuestas del agente de CrossDock',
+      scenarios: [
+        {
+          id: 'exception', tab: 'Novedad en ruta', channel: 'WhatsApp · Carlos', you: 'eres Carlos, el conductor',
+          panel: { status: 'En ruta', tone: 'ok', etaLabel: 'Llegada prevista', eta: '14:10', truck: 42 },
+          log: [['13:15', 'Satelital', 'GPS vigente']],
+          steps: [
+            { you: true, time: '13:19', text: 'Hay un cierre en La Línea. Voy a llegar tarde.' },
+            { time: '13:19', text: 'Gracias por avisar, Carlos. ¿A qué hora calculas llegar a Buenaventura?' },
+            { you: true, time: '13:20', text: 'Como a las 16:40.' },
+            { time: '13:20', text: 'Listo. Registré la novedad y tu nueva hora de llegada: 16:40. Ya dejé el aviso para el coordinador.', set: { status: 'Con novedad', tone: 'alert', eta: '16:40', oldEta: '14:10' }, log: [['13:20', 'Novedad', 'Cierre en la vía, reportado por WhatsApp'], ['13:20', 'Aviso', 'Coordinador avisado']] },
+          ],
+        },
+        {
+          id: 'call', tab: 'Llamada de seguimiento', channel: 'Llamada con IA · Carlos', you: 'eres Carlos, el conductor',
+          panel: { status: 'En ruta', tone: 'ok', etaLabel: 'Llegada prevista', eta: '14:10', truck: 62 },
+          log: [['12:00', 'Satelital', 'GPS vigente']],
+          steps: [
+            { time: '12:10', text: 'Hola, Carlos. Te llamo de CrossDock por el viaje a Buenaventura. ¿Cómo va todo?' },
+            { you: true, time: '12:10', text: 'Bien, sin novedad.' },
+            { time: '12:11', text: '¿El vehículo y la carga van en orden? ¿A qué hora calculas llegar?' },
+            { you: true, time: '12:11', text: 'Todo en orden. Llego como a las 14:00.' },
+            { time: '12:12', text: 'Perfecto, queda registrado. Buen viaje, Carlos.', set: { etaLabel: 'Llegada reportada', eta: '14:00', oldEta: '14:10' }, log: [['12:12', 'Llamada', 'Sin novedad, llega a las 14:00, según el conductor']] },
+          ],
+        },
+        {
+          id: 'appointment', tab: 'Cita de cargue', channel: 'WhatsApp · Carlos', you: 'eres Carlos, el conductor',
+          panel: { status: 'Cita asignada', tone: 'ok', etaLabel: 'Cita de cargue', eta: '05:00', truck: 0 },
+          log: [['17:30', 'Cita', 'Asignada por la transportadora: mañana 05:00, Bogotá']],
+          steps: [
+            { time: '18:00', text: 'Hola, Carlos. Te recuerdo tu cita de cargue mañana a las 05:00 en Bogotá. ¿Me confirmas?' },
+            { you: true, time: '18:04', text: 'Confirmado, allá estaré.' },
+            { time: '18:04', text: 'Gracias, Carlos. Mañana te escribo antes de la cita.', set: { status: 'Cita confirmada' }, log: [['18:04', 'Cita', 'Confirmada por el conductor']] },
+            { time: '04:15', text: 'Buenos días, Carlos. ¿Ya vas en camino al cargue?' },
+            { you: true, time: '04:16', text: 'Sí, voy llegando.' },
+            { time: '04:16', text: 'Perfecto, queda registrado.', set: { status: 'Llegando al cargue' }, log: [['04:16', 'Seguimiento', 'En camino al cargue, según el conductor']] },
+          ],
+        },
+        {
+          id: 'pod', tab: 'Cumplido', channel: 'Cumplidos · Viaje 0418', you: 'eres el equipo de operaciones',
+          panel: { status: 'Entregado', tone: 'ok', etaLabel: 'Cumplido', eta: 'Pendiente', truck: 100 },
+          log: [['19:02', 'Entrega', 'Carga entregada en Buenaventura']],
+          steps: [
+            { you: true, time: '19:04', text: 'cumplido-RM-4821.jpg', action: 'Subir la foto del cumplido', file: true },
+            { time: '19:05', text: 'Leí el soporte: cumplido, remesa RM-4821, destino Buenaventura, recibido el 8 nov a las 19:02, 32.400 kg. Queda listo para tu revisión.', set: { status: 'Por revisar', tone: 'alert', eta: 'Por revisar' }, log: [['19:05', 'Lectura', 'Remesa RM-4821, 32.400 kg']] },
+            { you: true, time: '19:20', text: 'Aprobado.', action: 'Aprobar el cumplido' },
+            { time: '19:20', text: 'Cumplido aprobado por tu equipo.', set: { status: 'Cumplido aprobado', tone: 'ok', eta: 'Aprobado' }, log: [['19:20', 'Revisión', 'Cumplido aprobado']] },
+          ],
+        },
+      ],
+    },
     stagesLabel: 'Las tres etapas del viaje',
     stageWord: 'Etapa',
     tms: 'Sobre tu TMS, ERP y WMS, sin reemplazarlos.',
@@ -177,43 +342,47 @@ const copy = {
 type Copy = (typeof copy)['en'];
 type Stop = Copy['road']['stops'][number];
 
-const ROUTE = 'M70 86 C 140 190, 200 246, 330 300 S 540 372, 676 468';
-// Above the first stop and below the last, so longer city names clear the road and the cards.
-const STOP_LABELS = [{ x: 70, y: 62, textAnchor: 'middle' }, { x: 352, y: 282, textAnchor: 'start' }, { x: 704, y: 508, textAnchor: 'end' }] as const;
+const ROUTE = 'M30 60 C 150 10, 250 110, 380 60 S 620 10, 730 60';
 
-function HeroMap({ t }: { t: Copy }) {
+/* The app at work: the driver reports, the agent answers, the trip updates. data-step orders the CSS animation; the resting state is the final one. */
+function HeroConsole({ t }: { t: Copy }) {
+  const c = t.console;
   return (
-    <figure className="rt-map" role="img" aria-label={t.mapLabel}>
-      <svg viewBox="0 0 760 560" fill="none" aria-hidden="true">
-        <defs>
-          <pattern id="rt-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" className="rt-grid-line" /></pattern>
-        </defs>
-        <rect width="760" height="560" fill="url(#rt-grid)" />
-        <path d="M-20 420 C 120 380, 220 470, 360 430 S 620 300, 790 330" className="rt-road-faint" />
-        <path d="M200 -20 C 240 120, 420 160, 470 260 S 520 470, 600 590" className="rt-road-faint" />
-        <path d={ROUTE} className="rt-road-base" />
-        <path d={ROUTE} className="rt-road-line" pathLength={1} />
-        <path d={ROUTE} className="rt-road-dash" />
-        {[[70, 86], [330, 300], [676, 468]].map(([x, y], index) => (
-          <g key={x}>
-            <circle cx={x} cy={y} r="13" className="rt-stop" />
-            <circle cx={x} cy={y} r="4.5" className="rt-stop-core" />
-            <text {...STOP_LABELS[index]} className="rt-stop-label">{t.stopsMap[index]}</text>
-          </g>
-        ))}
-        <g className="rt-truck">
-          <rect x="-17" y="-17" width="34" height="34" rx="8" />
-          <path d="M-9 -9h6v6h-6zm12 0h6v6h-6zm-12 12h6v6h-6zm12 0h6v6h-6z" className="rt-truck-mark" />
-        </g>
-      </svg>
-      <ol className="rt-events">
-        {t.events.map((event, index) => (
-          <li key={event.time} className={`rt-event rt-event-${index + 1}`}>
-            <span className="rt-event-icon"><Icon name={event.icon} /></span>
-            <div><span className="rt-event-time">{event.time}</span><strong>{event.title}</strong><span>{event.body}</span></div>
-          </li>
-        ))}
-      </ol>
+    <figure className="rt-console" role="img" aria-label={c.label}>
+      <div aria-hidden="true">
+        <div className="rt-console-bar"><i /><i /><i /><span>app.cross-dock.ai · {c.window}</span></div>
+        <div className="rt-console-body">
+          <div className="rt-console-trip">
+            <div className="rt-console-head">
+              <strong>{t.route}</strong>
+              <span className="rt-swap"><b className="rt-pill rt-pill-ok">{c.status[0]}</b><b className="rt-pill rt-pill-alert" data-step="3">{c.status[1]}</b></span>
+            </div>
+            <div className="rt-console-map">
+              <svg viewBox="0 0 760 120" fill="none">
+                <path d={ROUTE} className="rt-road-base" />
+                <path d={ROUTE} className="rt-road-line" pathLength={1} />
+                <path d={ROUTE} className="rt-road-dash" />
+                {[30, 380, 730].map(x => <g key={x}><circle cx={x} cy={60} r="13" className={x === 380 ? 'rt-stop rt-stop-alert' : 'rt-stop'} /><circle cx={x} cy={60} r="4.5" className="rt-stop-core" /></g>)}
+                <g className="rt-truck"><rect x="-17" y="-17" width="34" height="34" rx="8" /><path d="M-9 -9h6v6h-6zm12 0h6v6h-6zm-12 12h6v6h-6zm12 0h6v6h-6z" className="rt-truck-mark" /></g>
+              </svg>
+              <p className="rt-console-places">{c.places.map(place => <span key={place}>{place}</span>)}</p>
+            </div>
+            <dl className="rt-console-facts">
+              {c.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              <div><dt>{c.etaLabel}</dt><dd><s>{c.eta[0]}</s> <span data-step="4">{c.eta[1]}</span></dd></div>
+            </dl>
+            <ol className="rt-console-log">
+              {c.log.map(([time, source, note], i) => <li key={source} data-step={i ? 4 + i : undefined}><span>{time}</span><b>{source}</b><em>{note}</em></li>)}
+            </ol>
+          </div>
+          <div className="rt-console-chat">
+            <p className="rt-console-chat-head"><Icon name="message" />{c.chat}</p>
+            <p className="rt-msg rt-msg-driver" data-step="1">{c.driver[0]}<span>{c.driver[1]}</span></p>
+            <p className="rt-msg rt-msg-agent" data-step="2">{c.agent[0]}<span>{c.agent[1]}</span><i className="rt-typing"><i /><i /><i /></i></p>
+            <p className="rt-console-by"><Mark />{c.by}</p>
+          </div>
+        </div>
+      </div>
     </figure>
   );
 }
@@ -303,14 +472,14 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
         <section className="rt-hero" aria-labelledby="rt-hero-title">
           <div className="dx-wrap rt-hero-inner">
             <div className="rt-hero-copy">
-              <h1 id="rt-hero-title">{t.title[0]}<br />{t.title[1]}</h1>
+              <h1 id="rt-hero-title">{t.title}</h1>
               <p className="rt-lead">{t.lead}</p>
               <div className="rt-actions">
-                <a className="dx-btn rt-btn" href={demoHref}>{t.primary}<Arrow /></a>
-                <a className="dx-link" href="#trip">{t.secondary}</a>
+                <a className="dx-btn rt-btn" href={`#${t.live.id}`}>{t.tryLive}<Arrow /></a>
+                <a className="dx-link" href={demoHref}>{t.primary}</a>
               </div>
             </div>
-            <HeroMap t={t} />
+            <HeroConsole t={t} />
           </div>
           <nav className="rt-stages" aria-label={t.stagesLabel}>
             <div className="dx-wrap rt-stages-inner">
@@ -329,6 +498,27 @@ export function DirectionRoute({ locale }: { locale: Locale }) {
             </div>
           </nav>
         </section>
+
+        <section className="rt-vs" id="sin-con" aria-labelledby="rt-vs-title">
+          <div className="dx-wrap">
+            <p className="rt-kicker">{t.vs.label}</p>
+            <h2 id="rt-vs-title">{t.vs.title[0]}<br /><span>{t.vs.title[1]}</span></h2>
+            <div className="rt-vs-grid">
+              <div className="rt-vs-card rt-vs-without">
+                <h3 className="rt-vs-head"><Icon name="alert" />{t.vs.without.title}</h3>
+                <ol>{t.vs.without.rows.map(([time, note]) => <li key={time}><span>{time}</span><p>{note}</p></li>)}</ol>
+                <p className="rt-vs-foot">{t.vs.without.foot}</p>
+              </div>
+              <div className="rt-vs-card rt-vs-with">
+                <h3 className="rt-vs-head"><Mark />{t.vs.with.title}</h3>
+                <ol>{t.vs.with.rows.map(([time, source, note], i) => <li key={time} className={i === t.vs.with.rows.length - 1 ? 'is-key' : undefined}><span>{time}</span><p><b>{source}</b>{note}</p></li>)}</ol>
+                <p className="rt-vs-foot">{t.vs.with.foot}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <LiveDemo t={t.live as LiveCopy} route={t.route} places={t.console.places} facts={t.console.facts} href={demoHref} />
 
         <section className="rt-trip" id="trip" aria-labelledby="rt-trip-title">
           <div className="dx-wrap">

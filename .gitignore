@@ -11,3 +11,6 @@ review-export/
 yellow-review/
 outputs/
 .openai/
+
+# Back office (contratos y documentos comerciales, no van al repo)
+backoffice/
